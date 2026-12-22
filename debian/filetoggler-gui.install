@@ -2,5 +2,3 @@ usr/bin/filetoggler-gui
 usr/bin/ft-gui
 usr/share/bash-completion/completions/filetoggler-gui
 usr/share/bash-completion/completions/ft-gui
-usr/share/man/man1/filetoggler-gui.1
-usr/share/man/man1/ft-gui.1
