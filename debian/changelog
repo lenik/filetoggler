@@ -1,11 +1,12 @@
 filetoggler (1.2.0) testing; urgency=medium
 
-  * Split into separate CLI and GUI binaries and packages:
-    - filetoggler (alias ft): console-only binary without GUI dependencies
-    - filetoggler-gui (alias ft-gui): wxWidgets GUI application that also
-      toggles FILES directly in CLI mode when file arguments are given
-  * Fix ft -C DIR FILE skipping the first file argument due to extra optind++
-  * Extend bash completion and man page symlinks to filetoggler-gui and ft-gui
+  * Split CLI and GUI into separate binaries and packages:
+    - filetoggler (alias ft): console-only binary without GUI/BUI dependencies
+    - filetoggler-gui (alias ft-gui): BUI GUI application that also toggles
+      files directly in CLI mode when given file arguments (ft-gui FILES)
+  * Split Debian and RPM packaging into filetoggler and filetoggler-gui
+  * Extend bash completion and man page symlinks to cover filetoggler-gui and
+    ft-gui
   * Update GUI elevation relaunch to invoke filetoggler-gui
   * Align CLI --help and --version output to zfr syntax format and wrap user-
     facing strings with gettext i18n (_())
@@ -19,6 +20,8 @@ filetoggler (1.2.0) testing; urgency=medium
 
 filetoggler (1.1.0) testing; urgency=medium
 
+  * Migrate GUI from wxWidgets to BUI and split GUI implementation into
+    src/gui.cpp, src/gui_internal.hpp, and src/gui_ui.cpp
   * Fix ft bash completion: install completions/filetoggler.bash as
     filetoggler with an ft symlink, register both filetoggler and ft,
     and stop getopt_long immediately after --complete-bash

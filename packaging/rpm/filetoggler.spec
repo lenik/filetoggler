@@ -16,8 +16,12 @@ Source0:        %{name}-%{srcversion}.tar.xz
 
 BuildRequires:  meson
 BuildRequires:  ninja-build
+BuildRequires:  cmake
 BuildRequires:  pkg-config
-BuildRequires:  wxGTK-devel
+BuildRequires:  libx11-dev
+BuildRequires:  libwayland-dev
+BuildRequires:  wayland-protocols
+BuildRequires:  libxkbcommon-dev
 BuildRequires:  asciidoctor
 BuildRequires:  gettext
 
@@ -26,18 +30,20 @@ filetoggler (alias: ft) is a lightweight command-line utility for quickly
 enabling and disabling files by moving them to a disabled directory.
 
 %package gui
-Summary:        wxWidgets graphical interface for filetoggler
+Summary:        BUI graphical interface for filetoggler
 Requires:       %{name} = %{version}-%{release}
 
 %description gui
-filetoggler-gui (alias: ft-gui) provides the wxWidgets graphical interface
-for quickly enabling and disabling files. When invoked with file arguments
-on the command line, it also toggles files directly without opening the GUI.
+filetoggler-gui (alias: ft-gui) provides the BUI graphical interface for
+quickly enabling and disabling files. When invoked with file arguments on
+the command line, it also toggles files directly without opening the GUI.
 
 %prep
 %setup -q -n %{name}-%{srcversion}
 
 %build
+mkdir -p subprojects
+ln -sfn /home/github/BUI subprojects/bui
 meson setup build \
     --prefix=%{_prefix} \
     --bindir=%{_bindir} \
@@ -71,6 +77,6 @@ meson install -C build --destdir=%{buildroot}
 
 %changelog
 * Tue Dec 22 2026 Lenik <filetoggler@bodz.net>
-- Split filetoggler (console-only) and filetoggler-gui (wxWidgets GUI + CLI).
+- Split filetoggler (console-only) and filetoggler-gui (BUI GUI + CLI).
 - Align spec with debian/control (Meson, AGPL-3.0-or-later).
 - Version comes from `zfr version`, the same method meson.build uses.

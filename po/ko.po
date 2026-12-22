@@ -19,11 +19,11 @@ msgstr ""
 #: src/cli.cpp:28
 msgid ""
 "Usage: filetoggler-gui [OPTION]... [FILE]...\n"
-"Launch the graphical interface when no FILE is given, or toggle\n"
+"Launch the BUI graphical interface when no FILE is given, or toggle\n"
 "each FILE directly in CLI mode.\n"
 msgstr ""
 "사용법: filetoggler-gui [옵션]... [파일]...\n"
-"파일을 지정하지 않으면 그래픽 인터페이스를 실행하고, 파일을 지정하면\n"
+"파일을 지정하지 않으면 BUI 그래픽 인터페이스를 실행하고, 파일을 지정하면\n"
 "CLI 모드에서 각 파일을 직접 전환합니다.\n"
 
 #: src/cli.cpp:34

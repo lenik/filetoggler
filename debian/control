@@ -5,13 +5,17 @@ Maintainer: Lenik <filetoggler@bodz.net>
 Build-Depends: debhelper-compat (= 13),
                meson,
                ninja-build,
-               libwxgtk3.0-gtk3-dev | libwxgtk3.2-dev,
+               cmake,
                pkg-config,
                asciidoctor,
+               gettext,
                libbas-c-dev,
                libbas-cpp-dev,
                libglib2.0-dev,
-               gettext
+               libx11-dev,
+               libwayland-dev,
+               wayland-protocols,
+               libxkbcommon-dev
 Standards-Version: 4.6.0
 Homepage: https://github.com/lenik/filetoggler
 Vcs-Git: https://github.com/lenik/filetoggler.git
@@ -35,13 +39,13 @@ Package: filetoggler-gui
 Architecture: any
 Depends: filetoggler (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
 Recommends: policykit-1 | kde-cli-tools
-Description: wxWidgets graphical interface for filetoggler
- filetoggler-gui (alias: ft-gui) provides the wxWidgets graphical interface
- for quickly enabling and disabling files. When invoked with file arguments
- on the command line, it also toggles files directly without opening the GUI.
+Description: BUI graphical interface for filetoggler
+ filetoggler-gui (alias: ft-gui) provides the BUI graphical interface for
+ quickly enabling and disabling files. When invoked with file arguments on
+ the command line, it also toggles files directly without opening the GUI.
  .
  Features:
-  * wxWidgets GUI with directory tree, sortable file list, and multi-selection
+  * BUI GUI with directory tree, sortable file list, and multi-selection
   * Profile management, file rename, and keyboard shortcuts
   * Automatic sudo elevation on permission errors
   * Command-line file toggling identical to filetoggler/ft

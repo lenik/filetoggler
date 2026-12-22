@@ -26,6 +26,9 @@ project_author = 'Lenik'
 project_email = 'filetoggler@bodz.net'
 project_year = 2026
 
+fs = import('fs')
+cmake = import('cmake')
+
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
 datadir = prefix / get_option('datadir')
@@ -33,11 +36,41 @@ mandir = prefix / get_option('mandir')
 localedir = prefix / get_option('localedir')
 pkgdocdir = datadir / 'doc' / meson.project_name()
 
+bui_path = get_option('bui_path')
+if not fs.is_absolute(bui_path)
+    bui_path = meson.project_source_root() / bui_path
+endif
+if not fs.is_dir(bui_path)
+    error('BUI not found at @0@ (set -Dbui_path=...)'.format(bui_path))
+endif
+
+# cmake.subproject reads subprojects/bui; keep that path pointed at bui_path.
+run_command(find_program('mkdir'), '-p',
+            meson.project_source_root() / 'subprojects', check: true)
+run_command(find_program('ln'), '-sfn', bui_path,
+            meson.project_source_root() / 'subprojects' / 'bui', check: true)
+
+bui_opt = cmake.subproject_options()
+bui_opt.add_cmake_defines({
+    'BUI_BUILD_PYTHON_BINDINGS': false,
+    'BUI_BUILD_TESTS': false,
+    'BUI_BUILD_EXAMPLES': false,
+    'BUI_BUILD_LUA_BINDINGS': false,
+    'BUI_BUILD_QT_BACKEND': false,
+})
+bui_proj = cmake.subproject('bui', options: bui_opt)
+# Meson's cmake.subproject does not always propagate PUBLIC link deps, so pull
+# the kit stack explicitly (kit -> gpu -> core).
+bui_kit_dep = bui_proj.dependency('bui_kit')
+bui_gpu_dep = bui_proj.dependency('bui_gpu')
+bui_core_dep = bui_proj.dependency('bui_core')
+
 bas_c_dep = dependency('bas-c', required: true)
 bas_cpp_dep = dependency('bas-cpp', required: true)
 glib_dep = dependency('glib-2.0', required: true)
-wx_dep = dependency('wxwidgets', modules: ['base', 'core'], required: true)
 threads_dep = dependency('threads')
+dl_dep = meson.get_compiler('cpp').find_library('dl', required: false)
+m_dep = meson.get_compiler('cpp').find_library('m', required: false)
 
 bas_args = ['-DLOGGER_NAME=' + meson.project_name(), '-DTEXT_DOMAIN=' + meson.project_name()]
 
@@ -56,7 +89,13 @@ configure_file(
 )
 
 ft_cli_deps = [bas_c_dep, bas_cpp_dep, threads_dep]
-ft_gui_deps = [bas_c_dep, bas_cpp_dep, wx_dep, glib_dep, threads_dep]
+ft_gui_deps = [bas_c_dep, bas_cpp_dep, glib_dep, bui_kit_dep, bui_gpu_dep, bui_core_dep, threads_dep]
+if dl_dep.found()
+    ft_gui_deps += dl_dep
+endif
+if m_dep.found()
+    ft_gui_deps += m_dep
+endif
 
 # Console-only binary: filetoggler (alias: ft)
 executable(
@@ -86,6 +125,7 @@ executable(
         'src/core.cpp',
         'src/cli.cpp',
         'src/gui.cpp',
+        'src/gui_ui.cpp',
     ],
     dependencies: ft_gui_deps,
     include_directories: include_directories('.'),

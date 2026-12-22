@@ -1,15 +1,15 @@
 # filetoggler
 
-A file toggler for quickly enabling/disabling files by moving them to a disabled directory.
+A file toggler for quickly enabling/disabling files by moving them to a disabled directory, split into:
 
-- **`filetoggler`** (alias **`ft`**): lightweight console-only CLI binary with no GUI dependencies (package `filetoggler`)
-- **`filetoggler-gui`** (alias **`ft-gui`**): wxWidgets GUI app that also supports toggling `FILES` directly on the command line without opening the GUI (package `filetoggler-gui`)
+- **`filetoggler`** (alias **`ft`**): lightweight console-only CLI (package `filetoggler`)
+- **`filetoggler-gui`** (alias **`ft-gui`**): BUI GUI app that also supports toggling `FILES` directly on the command line without opening the GUI (package `filetoggler-gui`)
 
 ## Features
 
-- **Separate CLI & GUI binaries**:
-  - `filetoggler` / `ft`: console-only binary for headless/server/terminal workflows
-  - `filetoggler-gui` / `ft-gui`: opens wxWidgets GUI when run without file arguments; toggles files in CLI mode when given `FILES` (just like `ft FILES`)
+- **Split CLI & GUI**:
+  - `filetoggler` / `ft`: console-only, no GUI dependencies
+  - `filetoggler-gui` / `ft-gui`: opens BUI GUI when run without file arguments; toggles files in CLI mode when given `FILES` (just like `ft FILES`)
 - **Flexible disabled file storage**:
   - Custom disabled directory (default: `.disable.d`)
   - Optional prefix/suffix for disabled filenames
@@ -20,7 +20,7 @@ A file toggler for quickly enabling/disabling files by moving them to a disabled
   - Multi-select with Ctrl/Shift
   - Keyboard shortcuts (Enter/Delete/Space with Shift variants)
   - Type-to-find
-  - Disabled files shown in gray
+  - Disabled files marked distinctly
   - Automatic sudo elevation on permission errors
 
 ## Installation
@@ -28,17 +28,21 @@ A file toggler for quickly enabling/disabling files by moving them to a disabled
 ### Build from source
 
 ```bash
-meson setup builddir
+meson setup builddir -Dbui_path=/path/to/BUI
 meson compile -C builddir
 meson test -C builddir
 sudo meson install -C builddir
 ```
 
+`bui_path` defaults to `/home/github/BUI`. Meson wraps that tree as a CMake subproject and links `bui_kit`.
+
 ### Dependencies
 
 - C++20 compiler
-- wxWidgets 3.0+
+- [BUI](https://github.com/ppmpreetham/BUI) source tree (C kit)
+- CMake 3.20+ (used by the BUI subproject)
 - Meson build system
+- X11 headers (native window host); Wayland headers optional
 
 ## Usage
 
@@ -74,9 +78,10 @@ filetoggler-gui
 ft-gui
 
 # Or explicitly with directory
+ft-gui -C /path/to/dir
 ft-gui -o /path/to/dir
 
-# ft-gui also accepts FILES to toggle directly without launching the GUI
+# Toggle files from command line without launching GUI (same as ft FILES)
 ft-gui file1.txt file2.txt
 ```
 
@@ -120,7 +125,7 @@ ft-gui file1.txt file2.txt
 - **Statusbar**: Shows selected file info (name, size, count, state)
 - **Column sorting**: Click column headers to sort (Name, Size, Type, Last Modified); View → Arrange Items for Name, Size, Size on disk, Type, Modification Date, Emblems, Extension, Compact Layout, Reversed Order
 - **File icons**: Theme folder/file icons in Icon and Compact views; Unicode 📁/📄 in List view
-- **Disabled files**: Shown with gray background (selection remains visible)
+- **Disabled files**: Marked with a distinct icon/prefix in the file list
 - **Formatted sizes**: Human-readable units (B, KB, MB, GB, TB) with thousands separators
 - **View modes**: Icons (medium icon view), List (detailed columns), Compact (small icons with names)
 - **Rename**: F2 or single-click then wait ~1 s to rename the selected file or folder

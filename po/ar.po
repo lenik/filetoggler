@@ -19,11 +19,11 @@ msgstr ""
 #: src/cli.cpp:28
 msgid ""
 "Usage: filetoggler-gui [OPTION]... [FILE]...\n"
-"Launch the graphical interface when no FILE is given, or toggle\n"
+"Launch the BUI graphical interface when no FILE is given, or toggle\n"
 "each FILE directly in CLI mode.\n"
 msgstr ""
 "الاستخدام: filetoggler-gui [خيار]... [ملف]...\n"
-"يُشغِّل الواجهة الرسومية عند عدم تحديد أي ملف، أو يُبدِّل حالة\n"
+"يُشغِّل الواجهة الرسومية BUI عند عدم تحديد أي ملف، أو يُبدِّل حالة\n"
 "كل ملف مباشرة في وضع سطر الأوامر.\n"
 
 #: src/cli.cpp:34

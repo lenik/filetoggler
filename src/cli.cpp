@@ -26,7 +26,7 @@ static void print_help(bool gui_capable) {
     if (gui_capable) {
         std::fputs(
             _("Usage: filetoggler-gui [OPTION]... [FILE]...\n"
-              "Launch the graphical interface when no FILE is given, or toggle\n"
+              "Launch the BUI graphical interface when no FILE is given, or toggle\n"
               "each FILE directly in CLI mode.\n"),
             out);
     } else {
