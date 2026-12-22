@@ -94,7 +94,7 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err, bool g
     // First pass: handle -C/--chdir to set working directory before parsing other paths
     for (int i = 1; i < argc; i++) {
         std::string arg = argv[i];
-        if (arg == "-c" || arg == "--complete-bash") {
+        if (arg == "--" || arg == "-c" || arg == "--complete-bash") {
             break;
         }
         if (arg == "-C" || arg == "--chdir") {
@@ -242,6 +242,16 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err, bool g
             a.mode = RunMode::Gui;
         } else {
             a.mode = RunMode::Cli;
+        }
+    }
+
+    if (a.mode == RunMode::Gui && a.open_dir.has_value()) {
+        std::error_code ec;
+        if (!fs::exists(*a.open_dir, ec) || !fs::is_directory(*a.open_dir, ec)) {
+            if (err) {
+                *err = std::string(_("open directory not found")) + ": " + a.open_dir->string();
+            }
+            return false;
         }
     }
 

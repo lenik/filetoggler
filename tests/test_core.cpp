@@ -34,6 +34,11 @@ static bool existsRegular(const fs::path& p) {
     return fs::exists(p, ec) && fs::is_regular_file(p, ec);
 }
 
+static bool existsSymlink(const fs::path& p) {
+    std::error_code ec;
+    return fs::is_symlink(fs::symlink_status(p, ec));
+}
+
 static void testDecorateUndecorate() {
     ft::Config cfg;
     cfg.disabled_prefix = ".";
@@ -179,6 +184,118 @@ static void testToggleDisabledPathRestoresFile() {
     fs::remove_all(dir);
 }
 
+static void testProfileDirExcludedFromList() {
+    fs::path dir = makeTempDir();
+
+    ft::Config cfg;
+    cfg.disabled_dir = ".disable.d";
+
+    writeFile(dir / "a.txt", "a");
+    writeFile(dir / cfg.disabled_dir / "b.txt", "b");
+    writeFile(dir / cfg.disabled_dir / "profile" / "Profile 1", "b.txt\n");
+
+    auto entries = ft::list_dir_entries_with_disabled(dir, cfg);
+    assert(entries.size() == 2);
+    for (const auto& e : entries) {
+        assert(e.display_name != "profile");
+    }
+
+    fs::remove_all(dir);
+}
+
+static void testRenameEnabledAndDisabled() {
+    fs::path dir = makeTempDir();
+
+    ft::Config cfg;
+    cfg.disabled_dir = ".disable.d";
+    cfg.disabled_prefix = "_";
+    cfg.disabled_suffix = ".off";
+
+    writeFile(dir / "one.txt", "1");
+    writeFile(dir / "two.txt", "2");
+
+    std::string err;
+    // Rename enabled file
+    assert(ft::rename_one(dir / "one.txt", "one_new.txt", cfg, &err));
+    assert(!existsRegular(dir / "one.txt"));
+    assert(existsRegular(dir / "one_new.txt"));
+
+    // Target collision fails
+    assert(!ft::rename_one(dir / "one_new.txt", "two.txt", cfg, &err));
+    assert(existsRegular(dir / "one_new.txt"));
+
+    // Invalid names fail
+    assert(!ft::rename_one(dir / "one_new.txt", "", cfg, &err));
+    assert(!ft::rename_one(dir / "one_new.txt", "a/b", cfg, &err));
+
+    // Disable then rename disabled file
+    assert(ft::disable_one(dir / "one_new.txt", cfg, &err));
+    assert(existsRegular(dir / cfg.disabled_dir / "_one_new.txt.off"));
+    assert(ft::rename_one(dir / "one_new.txt", "one_renamed.txt", cfg, &err));
+    assert(!existsRegular(dir / cfg.disabled_dir / "_one_new.txt.off"));
+    assert(existsRegular(dir / cfg.disabled_dir / "_one_renamed.txt.off"));
+
+    // Enable renamed disabled file
+    assert(ft::enable_one(dir / "one_renamed.txt", cfg, &err));
+    assert(existsRegular(dir / "one_renamed.txt"));
+
+    fs::remove_all(dir);
+}
+
+static void testSymlinksAndDanglingSymlinks() {
+    fs::path dir = makeTempDir();
+    ft::Config cfg;
+
+    writeFile(dir / "target.txt", "t");
+    fs::create_symlink("target.txt", dir / "good_link");
+    fs::create_symlink("nonexistent_target", dir / "broken_link");
+
+    std::string err;
+    assert(ft::get_state(dir / "good_link", cfg) == ft::FileState::Enabled);
+    assert(ft::get_state(dir / "broken_link", cfg) == ft::FileState::Enabled);
+
+    assert(ft::disable_one(dir / "broken_link", cfg, &err));
+    assert(!existsSymlink(dir / "broken_link"));
+    assert(existsSymlink(dir / cfg.disabled_dir / "broken_link"));
+    assert(ft::get_state(dir / "broken_link", cfg) == ft::FileState::Disabled);
+
+    auto entries = ft::list_dir_entries_with_disabled(dir, cfg);
+    bool sawBroken = false;
+    for (const auto& e : entries) {
+        if (e.display_name == "broken_link") {
+            sawBroken = true;
+            assert(e.state == ft::FileState::Disabled);
+            assert(!e.is_dir);
+        }
+    }
+    assert(sawBroken);
+
+    assert(ft::enable_one(dir / "broken_link", cfg, &err));
+    assert(existsSymlink(dir / "broken_link"));
+    assert(ft::get_state(dir / "broken_link", cfg) == ft::FileState::Enabled);
+
+    fs::remove_all(dir);
+}
+
+static void testDirectoryToggle() {
+    fs::path dir = makeTempDir();
+    ft::Config cfg;
+
+    writeFile(dir / "mydir" / "inside.txt", "hello");
+    std::string err;
+
+    assert(ft::disable_one(dir / "mydir", cfg, &err));
+    assert(!fs::exists(dir / "mydir"));
+    assert(existsRegular(dir / cfg.disabled_dir / "mydir" / "inside.txt"));
+    assert(ft::get_state(dir / "mydir", cfg) == ft::FileState::Disabled);
+
+    assert(ft::enable_one(dir / "mydir", cfg, &err));
+    assert(existsRegular(dir / "mydir" / "inside.txt"));
+    assert(ft::get_state(dir / "mydir", cfg) == ft::FileState::Enabled);
+
+    fs::remove_all(dir);
+}
+
 int main() {
     try {
         testDecorateUndecorate();
@@ -186,6 +303,10 @@ int main() {
         testDisableWithPrefixSuffix();
         testListDirShowsOriginalNames();
         testToggleDisabledPathRestoresFile();
+        testProfileDirExcludedFromList();
+        testRenameEnabledAndDisabled();
+        testSymlinksAndDanglingSymlinks();
+        testDirectoryToggle();
     } catch (const std::exception& e) {
         std::cerr << "test failure: " << e.what() << "\n";
         return 1;

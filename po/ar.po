@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: filetoggler 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 20:21+0800\n"
+"POT-Creation-Date: 2026-12-22 21:33+0800\n"
 "PO-Revision-Date: 2026-12-22 20:20+0800\n"
 "Last-Translator: Lenik <filetoggler@bodz.net>\n"
 "Language-Team: Arabic\n"
@@ -142,6 +142,10 @@ msgstr "يتطلب الخيار وسيطاً"
 msgid "unexpected option"
 msgstr "خيار غير متوقع"
 
-#: src/cli.cpp:300
+#: src/cli.cpp:252
+msgid "open directory not found"
+msgstr "تعذّر العثور على دليل الفتح"
+
+#: src/cli.cpp:310
 msgid "no files specified"
 msgstr "لم يتم تحديد أي ملفات"

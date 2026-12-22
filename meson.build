@@ -59,7 +59,7 @@ ft_cli_deps = [bas_c_dep, bas_cpp_dep, threads_dep]
 ft_gui_deps = [bas_c_dep, bas_cpp_dep, wx_dep, glib_dep, threads_dep]
 
 # Console-only binary: filetoggler (alias: ft)
-executable(
+ft_cli_exe = executable(
     'filetoggler',
     [
         'src/main.cpp',
@@ -79,7 +79,7 @@ install_symlink(
 )
 
 # GUI (+ CLI) binary: filetoggler-gui (alias: ft-gui)
-executable(
+ft_gui_exe = executable(
     'filetoggler-gui',
     [
         'src/main_gui.cpp',
@@ -98,6 +98,30 @@ install_symlink(
     pointing_to: 'filetoggler-gui',
     install_dir: bindir,
 )
+
+e2e_deps = [ft_cli_exe, ft_gui_exe]
+ln_prog = find_program('ln', required: false)
+if host_machine.system() != 'windows' and ln_prog.found()
+    ft_symlink_tgt = custom_target(
+        'ft-build-symlink',
+        output: 'ft',
+        depends: ft_cli_exe,
+        command: [ln_prog, '-sfn', 'filetoggler', '@OUTPUT@'],
+        build_by_default: true,
+        install: false,
+    )
+
+    ft_gui_symlink_tgt = custom_target(
+        'ft-gui-build-symlink',
+        output: 'ft-gui',
+        depends: ft_gui_exe,
+        command: [ln_prog, '-sfn', 'filetoggler-gui', '@OUTPUT@'],
+        build_by_default: true,
+        install: false,
+    )
+
+    e2e_deps += [ft_symlink_tgt, ft_gui_symlink_tgt]
+endif
 
 bash_comp_dir = datadir / 'bash-completion' / 'completions'
 install_data(

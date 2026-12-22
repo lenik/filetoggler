@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: filetoggler 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 20:21+0800\n"
+"POT-Creation-Date: 2026-12-22 21:33+0800\n"
 "PO-Revision-Date: 2026-12-22 20:20+0800\n"
 "Last-Translator: Lenik <filetoggler@bodz.net>\n"
 "Language-Team: Korean\n"
@@ -142,6 +142,10 @@ msgstr "옵션에 인자가 필요합니다"
 msgid "unexpected option"
 msgstr "예기치 않은 옵션"
 
-#: src/cli.cpp:300
+#: src/cli.cpp:252
+msgid "open directory not found"
+msgstr "열 디렉터리를 찾을 수 없습니다"
+
+#: src/cli.cpp:310
 msgid "no files specified"
 msgstr "지정된 파일이 없습니다"

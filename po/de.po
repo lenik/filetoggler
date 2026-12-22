@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: filetoggler 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 20:21+0800\n"
+"POT-Creation-Date: 2026-12-22 21:33+0800\n"
 "PO-Revision-Date: 2026-12-22 20:20+0800\n"
 "Last-Translator: Lenik <filetoggler@bodz.net>\n"
 "Language-Team: German\n"
@@ -142,6 +142,10 @@ msgstr "Option erfordert ein Argument"
 msgid "unexpected option"
 msgstr "unerwartete Option"
 
-#: src/cli.cpp:300
+#: src/cli.cpp:252
+msgid "open directory not found"
+msgstr "Zu öffnendes Verzeichnis nicht gefunden"
+
+#: src/cli.cpp:310
 msgid "no files specified"
 msgstr "keine Dateien angegeben"

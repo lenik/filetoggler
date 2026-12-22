@@ -134,15 +134,20 @@ fs::path disabled_path_for(const fs::path& enabled_path, const Config& cfg) {
     return dd / decorate_disabled_name(name, cfg);
 }
 
+static bool path_exists_or_symlink(const fs::path& p) {
+    std::error_code ec;
+    fs::file_status st = fs::symlink_status(p, ec);
+    return !ec && fs::exists(st);
+}
+
 FileState get_state(const fs::path& path, const Config& cfg) {
     fs::path enabled_path = normalize_enabled_path(path, cfg);
-    std::error_code ec;
-    if (fs::exists(enabled_path, ec)) {
+    if (path_exists_or_symlink(enabled_path)) {
         return FileState::Enabled;
     }
 
     fs::path dp = disabled_path_for(enabled_path, cfg);
-    if (fs::exists(dp, ec)) {
+    if (path_exists_or_symlink(dp)) {
         return FileState::Disabled;
     }
 
@@ -177,13 +182,41 @@ void move_path(const fs::path& from, const fs::path& to, const Config& cfg) {
     }
 
     if (ec == std::errc::cross_device_link) {
-        fs::copy_file(from, to, fs::copy_options::overwrite_existing, ec);
+        fs::file_status st = fs::symlink_status(from, ec);
         if (ec) {
-            throw fs::filesystem_error("copy_file", from, to, ec);
+            throw fs::filesystem_error("symlink_status", from, ec);
         }
-        fs::remove(from, ec);
-        if (ec) {
-            throw fs::filesystem_error("remove", from, ec);
+        if (fs::is_directory(st)) {
+            fs::copy(from, to, fs::copy_options::recursive | fs::copy_options::copy_symlinks, ec);
+            if (ec) {
+                throw fs::filesystem_error("copy", from, to, ec);
+            }
+            fs::remove_all(from, ec);
+            if (ec) {
+                throw fs::filesystem_error("remove_all", from, ec);
+            }
+        } else if (fs::is_symlink(st)) {
+            fs::path target = fs::read_symlink(from, ec);
+            if (ec) {
+                throw fs::filesystem_error("read_symlink", from, ec);
+            }
+            fs::create_symlink(target, to, ec);
+            if (ec) {
+                throw fs::filesystem_error("create_symlink", from, to, ec);
+            }
+            fs::remove(from, ec);
+            if (ec) {
+                throw fs::filesystem_error("remove", from, ec);
+            }
+        } else {
+            fs::copy_file(from, to, fs::copy_options::overwrite_existing, ec);
+            if (ec) {
+                throw fs::filesystem_error("copy_file", from, to, ec);
+            }
+            fs::remove(from, ec);
+            if (ec) {
+                throw fs::filesystem_error("remove", from, ec);
+            }
         }
         return;
     }
@@ -195,8 +228,7 @@ bool enable_one(const fs::path& path, const Config& cfg, std::string* err) {
     try {
         fs::path enabled_path = normalize_enabled_path(path, cfg);
         fs::path dp = disabled_path_for(enabled_path, cfg);
-        std::error_code ec;
-        if (!fs::exists(dp, ec)) {
+        if (!path_exists_or_symlink(dp)) {
             if (err) {
                 *err = "disabled file not found: " + dp.string();
             }
@@ -216,8 +248,7 @@ bool enable_one(const fs::path& path, const Config& cfg, std::string* err) {
 bool disable_one(const fs::path& path, const Config& cfg, std::string* err) {
     try {
         fs::path enabled_path = normalize_enabled_path(path, cfg);
-        std::error_code ec;
-        if (!fs::exists(enabled_path, ec)) {
+        if (!path_exists_or_symlink(enabled_path)) {
             if (err) {
                 *err = "enabled file not found: " + enabled_path.string();
             }
@@ -269,7 +300,7 @@ bool rename_one(const fs::path& path, std::string_view new_display_name, const C
     std::error_code ec;
     switch (get_state(enabled_path, cfg)) {
         case FileState::Enabled: {
-            if (fs::exists(new_enabled, ec)) {
+            if (path_exists_or_symlink(new_enabled)) {
                 if (err) {
                     *err = "target already exists: " + new_enabled.string();
                 }
@@ -297,7 +328,7 @@ bool rename_one(const fs::path& path, std::string_view new_display_name, const C
         case FileState::Disabled: {
             fs::path old_disabled = disabled_path_for(enabled_path, cfg);
             fs::path new_disabled = base / cfg.disabled_dir / decorate_disabled_name(std::string(new_display_name), cfg);
-            if (fs::exists(new_disabled, ec)) {
+            if (path_exists_or_symlink(new_disabled)) {
                 if (err) {
                     *err = "target already exists: " + new_disabled.string();
                 }
@@ -334,46 +365,64 @@ bool rename_one(const fs::path& path, std::string_view new_display_name, const C
 static std::optional<FileEntry> build_enabled_entry(const fs::path& p, const Config& cfg) {
     std::error_code ec;
     fs::file_status st = fs::status(p, ec);
+    bool broken_symlink = false;
     if (ec) {
-        return std::nullopt;
+        fs::file_status sst = fs::symlink_status(p, ec);
+        if (ec || !fs::exists(sst)) {
+            return std::nullopt;
+        }
+        st = sst;
+        broken_symlink = true;
     }
 
     FileEntry e;
     e.display_name = p.filename().string();
     e.enabled_path = p;
     e.disabled_path = disabled_path_for(p, cfg);
-    e.is_dir = fs::is_directory(st);
+    e.is_dir = !broken_symlink && fs::is_directory(st);
     e.state = FileState::Enabled;
-    if (!e.is_dir) {
+    if (!e.is_dir && !broken_symlink) {
         e.size = fs::file_size(p, ec);
         if (ec) {
             e.size = 0;
         }
     }
     e.mtime = fs::last_write_time(p, ec);
+    if (ec) {
+        e.mtime = fs::file_time_type{};
+    }
     return e;
 }
 
 static std::optional<FileEntry> build_disabled_entry(const fs::path& disabled_file, const std::string& original_name, const fs::path& dir, const Config&) {
     std::error_code ec;
     fs::file_status st = fs::status(disabled_file, ec);
+    bool broken_symlink = false;
     if (ec) {
-        return std::nullopt;
+        fs::file_status sst = fs::symlink_status(disabled_file, ec);
+        if (ec || !fs::exists(sst)) {
+            return std::nullopt;
+        }
+        st = sst;
+        broken_symlink = true;
     }
 
     FileEntry e;
     e.display_name = original_name;
     e.enabled_path = dir / original_name;
     e.disabled_path = disabled_file;
-    e.is_dir = fs::is_directory(st);
+    e.is_dir = !broken_symlink && fs::is_directory(st);
     e.state = FileState::Disabled;
-    if (!e.is_dir) {
+    if (!e.is_dir && !broken_symlink) {
         e.size = fs::file_size(disabled_file, ec);
         if (ec) {
             e.size = 0;
         }
     }
     e.mtime = fs::last_write_time(disabled_file, ec);
+    if (ec) {
+        e.mtime = fs::file_time_type{};
+    }
     return e;
 }
 
@@ -411,6 +460,10 @@ std::vector<FileEntry> list_dir_entries_with_disabled(const fs::path& dir, const
 
             fs::path p = de.path();
             std::string decorated = p.filename().string();
+            // Skip internal GUI profile storage directory inside disabled_dir.
+            if (decorated == "profile" && fs::is_directory(p, ec)) {
+                continue;
+            }
             auto original_opt = undecorate_disabled_name(decorated, cfg);
             if (!original_opt) {
                 continue;
