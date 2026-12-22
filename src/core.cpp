@@ -54,6 +54,79 @@ std::optional<std::string> undecorate_disabled_name(std::string_view decorated, 
     return std::string(decorated.substr(start, end - start));
 }
 
+static fs::path strip_trailing_slashes(const fs::path& p) {
+    std::string s = p.string();
+    while (s.size() > 1 && s.back() == '/') {
+        s.pop_back();
+    }
+    return fs::path(s);
+}
+
+static std::vector<fs::path> split_components(const fs::path& p, bool skip_dot) {
+    std::vector<fs::path> comps;
+    for (const auto& part : p) {
+        if (part.empty()) {
+            continue;
+        }
+        if (skip_dot && part == ".") {
+            continue;
+        }
+        comps.push_back(part);
+    }
+    return comps;
+}
+
+static fs::path join_components(const std::vector<fs::path>& comps, size_t count) {
+    fs::path out;
+    for (size_t i = 0; i < count; i++) {
+        out /= comps[i];
+    }
+    return out;
+}
+
+fs::path normalize_enabled_path(const fs::path& path, const Config& cfg) {
+    fs::path p = strip_trailing_slashes(path);
+    if (p.empty() || !p.has_filename()) {
+        return p;
+    }
+
+    const std::string fname = p.filename().string();
+    if (fname.empty() || fname == "." || fname == "..") {
+        return p;
+    }
+
+    const fs::path parent = p.parent_path();
+    const auto dd_comps = split_components(strip_trailing_slashes(cfg.disabled_dir), true);
+
+    if (!dd_comps.empty()) {
+        const auto parent_comps = split_components(parent, false);
+        if (parent_comps.size() >= dd_comps.size()) {
+            bool matches = true;
+            const size_t offset = parent_comps.size() - dd_comps.size();
+            for (size_t i = 0; i < dd_comps.size(); i++) {
+                if (parent_comps[offset + i] != dd_comps[i]) {
+                    matches = false;
+                    break;
+                }
+            }
+            if (matches) {
+                auto original = undecorate_disabled_name(fname, cfg);
+                if (original) {
+                    fs::path base = join_components(parent_comps, offset);
+                    return base.empty() ? fs::path(*original) : (base / *original);
+                }
+            }
+        }
+    } else if (!cfg.disabled_prefix.empty() || !cfg.disabled_suffix.empty()) {
+        auto original = undecorate_disabled_name(fname, cfg);
+        if (original) {
+            return parent.empty() ? fs::path(*original) : (parent / *original);
+        }
+    }
+
+    return p;
+}
+
 fs::path disabled_path_for(const fs::path& enabled_path, const Config& cfg) {
     fs::path base = enabled_path.parent_path();
     fs::path dd = base / cfg.disabled_dir;
@@ -61,7 +134,8 @@ fs::path disabled_path_for(const fs::path& enabled_path, const Config& cfg) {
     return dd / decorate_disabled_name(name, cfg);
 }
 
-FileState get_state(const fs::path& enabled_path, const Config& cfg) {
+FileState get_state(const fs::path& path, const Config& cfg) {
+    fs::path enabled_path = normalize_enabled_path(path, cfg);
     std::error_code ec;
     if (fs::exists(enabled_path, ec)) {
         return FileState::Enabled;
@@ -117,8 +191,9 @@ void move_path(const fs::path& from, const fs::path& to, const Config& cfg) {
     throw fs::filesystem_error("rename", from, to, ec);
 }
 
-bool enable_one(const fs::path& enabled_path, const Config& cfg, std::string* err) {
+bool enable_one(const fs::path& path, const Config& cfg, std::string* err) {
     try {
+        fs::path enabled_path = normalize_enabled_path(path, cfg);
         fs::path dp = disabled_path_for(enabled_path, cfg);
         std::error_code ec;
         if (!fs::exists(dp, ec)) {
@@ -138,8 +213,9 @@ bool enable_one(const fs::path& enabled_path, const Config& cfg, std::string* er
     }
 }
 
-bool disable_one(const fs::path& enabled_path, const Config& cfg, std::string* err) {
+bool disable_one(const fs::path& path, const Config& cfg, std::string* err) {
     try {
+        fs::path enabled_path = normalize_enabled_path(path, cfg);
         std::error_code ec;
         if (!fs::exists(enabled_path, ec)) {
             if (err) {
@@ -161,7 +237,8 @@ bool disable_one(const fs::path& enabled_path, const Config& cfg, std::string* e
     }
 }
 
-bool toggle_one(const fs::path& enabled_path, const Config& cfg, std::string* err) {
+bool toggle_one(const fs::path& path, const Config& cfg, std::string* err) {
+    fs::path enabled_path = normalize_enabled_path(path, cfg);
     switch (get_state(enabled_path, cfg)) {
         case FileState::Enabled:
             return disable_one(enabled_path, cfg, err);
@@ -176,7 +253,8 @@ bool toggle_one(const fs::path& enabled_path, const Config& cfg, std::string* er
     return false;
 }
 
-bool rename_one(const fs::path& enabled_path, std::string_view new_display_name, const Config& cfg, std::string* err) {
+bool rename_one(const fs::path& path, std::string_view new_display_name, const Config& cfg, std::string* err) {
+    fs::path enabled_path = normalize_enabled_path(path, cfg);
     if (new_display_name.empty() || new_display_name.find('/') != std::string_view::npos) {
         if (err) {
             *err = "invalid new name";

@@ -132,12 +132,60 @@ static void testListDirShowsOriginalNames() {
     fs::remove_all(dir);
 }
 
+static void testToggleDisabledPathRestoresFile() {
+    fs::path dir = makeTempDir();
+
+    ft::Config cfg;
+    cfg.disabled_dir = ".disable.d";
+
+    fs::path enabled = dir / "file";
+    fs::path disabled = dir / cfg.disabled_dir / "file";
+    fs::path nested_disabled = dir / cfg.disabled_dir / cfg.disabled_dir / "file";
+    writeFile(enabled, "data");
+
+    std::string err;
+    assert(ft::toggle_one(enabled, cfg, &err));
+    assert(!existsRegular(enabled));
+    assert(existsRegular(disabled));
+
+    // Passing the disabled path directly should restore it, not nest into .disable.d/.disable.d/file
+    assert(ft::get_state(disabled, cfg) == ft::FileState::Disabled);
+    assert(ft::toggle_one(disabled, cfg, &err));
+    assert(existsRegular(enabled));
+    assert(!existsRegular(disabled));
+    assert(!existsRegular(nested_disabled));
+
+    // Also test relative path ".disable.d/file"
+    fs::path old_cwd = fs::current_path();
+    fs::current_path(dir);
+    assert(ft::disable_one(fs::path("file"), cfg, &err));
+    assert(existsRegular(disabled));
+    assert(ft::toggle_one(fs::path(".disable.d/file"), cfg, &err));
+    assert(existsRegular(enabled));
+    assert(!existsRegular(disabled));
+    assert(!existsRegular(nested_disabled));
+    fs::current_path(old_cwd);
+
+    // Also test with prefix and suffix
+    cfg.disabled_prefix = "__";
+    cfg.disabled_suffix = "~";
+    fs::path decorated_disabled = dir / cfg.disabled_dir / "__file~";
+    assert(ft::disable_one(enabled, cfg, &err));
+    assert(existsRegular(decorated_disabled));
+    assert(ft::toggle_one(decorated_disabled, cfg, &err));
+    assert(existsRegular(enabled));
+    assert(!existsRegular(decorated_disabled));
+
+    fs::remove_all(dir);
+}
+
 int main() {
     try {
         testDecorateUndecorate();
         testDisableEnableRoundtrip();
         testDisableWithPrefixSuffix();
         testListDirShowsOriginalNames();
+        testToggleDisabledPathRestoresFile();
     } catch (const std::exception& e) {
         std::cerr << "test failure: " << e.what() << "\n";
         return 1;
