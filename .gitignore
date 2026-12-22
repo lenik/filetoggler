@@ -27,6 +27,7 @@ Thumbs.db
 # Debian build files
 *.deb
 *.build
+!meson.build
 *.changes
 *.dsc
 *.tar.gz
