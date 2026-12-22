@@ -40,6 +40,8 @@ Features:
 %setup -q -n %{name}-%{srcversion}
 
 %build
+mkdir -p subprojects
+ln -sfn /home/github/BUI subprojects/bui
 meson setup build \
     --prefix=%{_prefix} \
     --bindir=%{_bindir} \
