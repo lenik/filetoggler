@@ -42,6 +42,7 @@ struct FileEntry {
 std::string decorate_disabled_name(std::string_view original, const Config& cfg);
 std::optional<std::string> undecorate_disabled_name(std::string_view decorated, const Config& cfg);
 
+std::filesystem::path normalize_enabled_path(const std::filesystem::path& path, const Config& cfg);
 std::filesystem::path disabled_path_for(const std::filesystem::path& enabled_path, const Config& cfg);
 
 FileState get_state(const std::filesystem::path& enabled_path, const Config& cfg);

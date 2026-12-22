@@ -1,0 +1,2 @@
+option('bui_path', type : 'string', value : '/home/github/BUI',
+       description : 'Path to the BUI source tree')

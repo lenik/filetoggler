@@ -5,8 +5,16 @@ Maintainer: Lenik <filetoggler@bodz.net>
 Build-Depends: debhelper-compat (= 13),
                meson,
                ninja-build,
-               libwxgtk3.0-gtk3-dev | libwxgtk3.2-dev,
-               pkg-config
+               cmake,
+               pkg-config,
+               asciidoctor,
+               libbas-c-dev,
+               libbas-cpp-dev,
+               libglib2.0-dev,
+               libx11-dev,
+               libwayland-dev,
+               wayland-protocols,
+               libxkbcommon-dev
 Standards-Version: 4.6.0
 Homepage: https://github.com/lenik/filetoggler
 Vcs-Git: https://github.com/lenik/filetoggler.git
@@ -21,7 +29,7 @@ Description: dual-mode file toggler for quickly enabling/disabling files
  and disabling files by moving them to a disabled directory.
  .
  Features:
-  * Dual mode: GUI (wxWidgets) when no file arguments, CLI otherwise
+  * Dual mode: GUI (BUI) when no file arguments, CLI otherwise
   * Auto-detect TTY: Forces GUI mode when not running in a terminal
   * Flexible disabled file storage with custom directory, prefix, suffix
   * Bash completion for options, filenames, and disabled file names

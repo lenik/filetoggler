@@ -2,8 +2,6 @@
 
 #include "core.hpp"
 
-#include <wx/wx.h>
-
 #include <filesystem>
 #include <optional>
 #include <string>

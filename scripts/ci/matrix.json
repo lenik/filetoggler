@@ -1,0 +1,285 @@
+{
+  "deb": [
+    {
+      "family": "debian",
+      "release": "bullseye",
+      "version": "11",
+      "image": "debian:bullseye",
+      "arch": "amd64",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "debian",
+      "release": "bullseye",
+      "version": "11",
+      "image": "arm64v8/debian:bullseye",
+      "arch": "arm64",
+      "platform": "linux/arm64"
+    },
+    {
+      "family": "debian",
+      "release": "bullseye",
+      "version": "11",
+      "image": "arm32v7/debian:bullseye",
+      "arch": "armhf",
+      "platform": "linux/arm/v7"
+    },
+    {
+      "family": "debian",
+      "release": "bullseye",
+      "version": "11",
+      "image": "i386/debian:bullseye",
+      "arch": "i386",
+      "platform": "linux/386"
+    },
+    {
+      "family": "debian",
+      "release": "bookworm",
+      "version": "12",
+      "image": "debian:bookworm",
+      "arch": "amd64",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "debian",
+      "release": "bookworm",
+      "version": "12",
+      "image": "arm64v8/debian:bookworm",
+      "arch": "arm64",
+      "platform": "linux/arm64"
+    },
+    {
+      "family": "debian",
+      "release": "bookworm",
+      "version": "12",
+      "image": "arm32v7/debian:bookworm",
+      "arch": "armhf",
+      "platform": "linux/arm/v7"
+    },
+    {
+      "family": "debian",
+      "release": "bookworm",
+      "version": "12",
+      "image": "i386/debian:bookworm",
+      "arch": "i386",
+      "platform": "linux/386"
+    },
+    {
+      "family": "debian",
+      "release": "bookworm",
+      "version": "12",
+      "image": "ppc64le/debian:bookworm",
+      "arch": "ppc64el",
+      "platform": "linux/ppc64le"
+    },
+    {
+      "family": "debian",
+      "release": "bookworm",
+      "version": "12",
+      "image": "s390x/debian:bookworm",
+      "arch": "s390x",
+      "platform": "linux/s390x"
+    },
+    {
+      "family": "debian",
+      "release": "trixie",
+      "version": "13",
+      "image": "debian:trixie",
+      "arch": "amd64",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "debian",
+      "release": "trixie",
+      "version": "13",
+      "image": "arm64v8/debian:trixie",
+      "arch": "arm64",
+      "platform": "linux/arm64"
+    },
+    {
+      "family": "debian",
+      "release": "trixie",
+      "version": "13",
+      "image": "arm32v7/debian:trixie",
+      "arch": "armhf",
+      "platform": "linux/arm/v7"
+    },
+    {
+      "family": "debian",
+      "release": "trixie",
+      "version": "13",
+      "image": "i386/debian:trixie",
+      "arch": "i386",
+      "platform": "linux/386"
+    },
+    {
+      "family": "debian",
+      "release": "trixie",
+      "version": "13",
+      "image": "ppc64le/debian:trixie",
+      "arch": "ppc64el",
+      "platform": "linux/ppc64le"
+    },
+    {
+      "family": "debian",
+      "release": "trixie",
+      "version": "13",
+      "image": "s390x/debian:trixie",
+      "arch": "s390x",
+      "platform": "linux/s390x"
+    },
+    {
+      "family": "debian",
+      "release": "trixie",
+      "version": "13",
+      "image": "riscv64/debian:trixie",
+      "arch": "riscv64",
+      "platform": "linux/riscv64"
+    },
+    {
+      "family": "ubuntu",
+      "release": "jammy",
+      "version": "22.04",
+      "image": "ubuntu:jammy",
+      "arch": "amd64",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "ubuntu",
+      "release": "jammy",
+      "version": "22.04",
+      "image": "arm64v8/ubuntu:jammy",
+      "arch": "arm64",
+      "platform": "linux/arm64"
+    },
+    {
+      "family": "ubuntu",
+      "release": "noble",
+      "version": "24.04",
+      "image": "ubuntu:noble",
+      "arch": "amd64",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "ubuntu",
+      "release": "noble",
+      "version": "24.04",
+      "image": "arm64v8/ubuntu:noble",
+      "arch": "arm64",
+      "platform": "linux/arm64"
+    },
+    {
+      "family": "ubuntu",
+      "release": "noble",
+      "version": "24.04",
+      "image": "ubuntu:noble",
+      "arch": "amd64v3",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "ubuntu",
+      "release": "resolute",
+      "version": "26.04",
+      "image": "ubuntu:resolute",
+      "arch": "amd64",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "ubuntu",
+      "release": "resolute",
+      "version": "26.04",
+      "image": "arm64v8/ubuntu:resolute",
+      "arch": "arm64",
+      "platform": "linux/arm64"
+    },
+    {
+      "family": "ubuntu",
+      "release": "resolute",
+      "version": "26.04",
+      "image": "ubuntu:resolute",
+      "arch": "amd64v3",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "uos",
+      "release": "uos_v20",
+      "version": "20",
+      "image": "loongarch64/debian:sid",
+      "arch": "loong64",
+      "platform": "linux/loong64"
+    },
+    {
+      "family": "uos",
+      "release": "uos_v25",
+      "version": "25",
+      "image": "loongarch64/debian:sid",
+      "arch": "loong64",
+      "platform": "linux/loong64"
+    },
+    {
+      "family": "kylin",
+      "release": "kylin_v10",
+      "version": "10",
+      "image": "loongarch64/debian:sid",
+      "arch": "loong64",
+      "platform": "linux/loong64"
+    },
+    {
+      "family": "kylin",
+      "release": "kylin_v11",
+      "version": "11",
+      "image": "loongarch64/debian:sid",
+      "arch": "loong64",
+      "platform": "linux/loong64"
+    },
+    {
+      "family": "raspi",
+      "release": "raspi_bookworm",
+      "version": "12",
+      "image": "balenalib/raspberry-pi-debian:bookworm",
+      "arch": "armhf",
+      "platform": "linux/arm/v6"
+    }
+  ],
+  "rpm": [
+    {
+      "family": "el",
+      "release": "9",
+      "image": "rockylinux:9",
+      "arch": "amd64",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "el",
+      "release": "9",
+      "image": "rockylinux:9",
+      "arch": "arm64",
+      "platform": "linux/arm64"
+    },
+    {
+      "family": "el",
+      "release": "10",
+      "image": "rockylinux/rockylinux:10",
+      "arch": "amd64",
+      "platform": "linux/amd64"
+    },
+    {
+      "family": "el",
+      "release": "10",
+      "image": "rockylinux/rockylinux:10",
+      "arch": "arm64",
+      "platform": "linux/arm64"
+    }
+  ],
+  "mingw": [
+    {
+      "family": "mingw",
+      "release": "mingw64",
+      "arch": "x64",
+      "runner": "windows-latest",
+      "msystem": "MINGW64",
+      "rid": "win-x64"
+    }
+  ],
+  "ucrt": []
+}

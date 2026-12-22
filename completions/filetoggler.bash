@@ -5,4 +5,4 @@ _filetoggler() {
     return 0
 }
 
-complete -F _filetoggler filetoggler
+complete -F _filetoggler filetoggler ft

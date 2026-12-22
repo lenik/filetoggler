@@ -1,14 +1,26 @@
 #include "cli.hpp"
+#include "config.h"
 #include "gui.hpp"
 
+#include <bas/locale/i18n.h>
+#include <bas/log/deflog.h>
 #include <bas/proc/dbgthread.h>
+extern "C" {
+#include <bas/proc/env.h>
+}
 #include <bas/proc/stackdump.h>
 
 #include <iostream>
 #include <string>
 
+define_logger();
+
 int main(int argc, char** argv) {
-    const stackdump_color_schema_t *color_schema = NULL;
+    const char* exe = self_exe();
+    (void)exe;
+    init_i18n(LOCALEDIR);
+
+    const stackdump_color_schema_t* color_schema = NULL;
     g_interactive = isatty(0);
     if (g_interactive) {
         color_schema = &stackdump_color_schema_default;
@@ -35,6 +47,6 @@ int main(int argc, char** argv) {
     int status = ft::run_gui(args.cfg, args.files, args.open_dir);
 
     stop_dbg_thread(ctx);
-    
+
     return status;
 }

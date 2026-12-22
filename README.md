@@ -6,7 +6,7 @@ A dual-mode (GUI/CLI) file toggler for quickly enabling/disabling files by movin
 
 ## Features
 
-- **Dual mode**: GUI (wxWidgets) when no file arguments, CLI otherwise
+- **Dual mode**: GUI (BUI) when no file arguments, CLI otherwise
 - **Auto-detect TTY**: Forces GUI mode when not running in a terminal
 - **Flexible disabled file storage**:
   - Custom disabled directory (default: `.disable.d`)
@@ -18,7 +18,7 @@ A dual-mode (GUI/CLI) file toggler for quickly enabling/disabling files by movin
   - Multi-select with Ctrl/Shift
   - Keyboard shortcuts (Enter/Delete/Space with Shift variants)
   - Type-to-find
-  - Disabled files shown in gray
+  - Disabled files marked distinctly
   - Automatic sudo elevation on permission errors
 
 ## Installation
@@ -26,17 +26,21 @@ A dual-mode (GUI/CLI) file toggler for quickly enabling/disabling files by movin
 ### Build from source
 
 ```bash
-meson setup builddir
+meson setup builddir -Dbui_path=/path/to/BUI
 meson compile -C builddir
 meson test -C builddir
 sudo meson install -C builddir
 ```
 
+`bui_path` defaults to `/home/github/BUI`. Meson wraps that tree as a CMake subproject and links `bui_kit`.
+
 ### Dependencies
 
 - C++20 compiler
-- wxWidgets 3.0+
+- [BUI](https://github.com/ppmpreetham/BUI) source tree (C kit)
+- CMake 3.20+ (used by the BUI subproject)
 - Meson build system
+- X11 headers (native window host); Wayland headers optional
 
 ## Usage
 
@@ -115,7 +119,7 @@ ft -C /path/to/dir
 - **Statusbar**: Shows selected file info (name, size, count, state)
 - **Column sorting**: Click column headers to sort (Name, Size, Type, Last Modified); View → Arrange Items for Name, Size, Size on disk, Type, Modification Date, Emblems, Extension, Compact Layout, Reversed Order
 - **File icons**: Theme folder/file icons in Icon and Compact views; Unicode 📁/📄 in List view
-- **Disabled files**: Shown with gray background (selection remains visible)
+- **Disabled files**: Marked with a distinct icon/prefix in the file list
 - **Formatted sizes**: Human-readable units (B, KB, MB, GB, TB) with thousands separators
 - **View modes**: Icons (medium icon view), List (detailed columns), Compact (small icons with names)
 - **Rename**: F2 or single-click then wait ~1 s to rename the selected file or folder
