@@ -1,5 +1,6 @@
 # Build artifacts
 /.cache/
+/.vibe/
 /build/
 /demo
 builddir/
@@ -37,6 +38,7 @@ debian/.debhelper
 debian/*.debhelper.log
 debian/.debhelper/
 debian/filetoggler/
+debian/build/
 
 # Meson files
 meson-private/
