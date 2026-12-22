@@ -23,15 +23,28 @@ Vcs-Browser: https://github.com/lenik/filetoggler
 Package: filetoggler
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Recommends: policykit-1 | kde-cli-tools
-Description: dual-mode file toggler for quickly enabling/disabling files
- filetoggler is a dual-mode (GUI/CLI) application for quickly enabling
- and disabling files by moving them to a disabled directory.
+Suggests: filetoggler-gui
+Description: console file toggler for quickly enabling/disabling files
+ filetoggler (alias: ft) is a lightweight command-line utility for quickly
+ enabling and disabling files by moving them to a disabled directory.
  .
  Features:
-  * Dual mode: GUI (BUI) when no file arguments, CLI otherwise
-  * Auto-detect TTY: Forces GUI mode when not running in a terminal
+  * Console-only CLI with no GUI toolkit dependencies
   * Flexible disabled file storage with custom directory, prefix, suffix
+  * Direct restore when passing paths inside the disabled directory
   * Bash completion for options, filenames, and disabled file names
-  * GUI with directory tree, sortable file list, multi-selection
-  * Keyboard shortcuts and automatic sudo elevation on permission errors
+
+Package: filetoggler-gui
+Architecture: any
+Depends: filetoggler (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
+Recommends: policykit-1 | kde-cli-tools
+Description: BUI graphical interface for filetoggler
+ filetoggler-gui (alias: ft-gui) provides the BUI graphical interface for
+ quickly enabling and disabling files. When invoked with file arguments on
+ the command line, it also toggles files directly without opening the GUI.
+ .
+ Features:
+  * BUI GUI with directory tree, sortable file list, and multi-selection
+  * Profile management, file rename, and keyboard shortcuts
+  * Automatic sudo elevation on permission errors
+  * Command-line file toggling identical to filetoggler/ft

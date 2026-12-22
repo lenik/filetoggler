@@ -1,3 +1,16 @@
+filetoggler (1.2.0) testing; urgency=medium
+
+  * Split CLI and GUI into separate binaries and packages:
+    - filetoggler (alias ft): console-only binary without GUI/BUI dependencies
+    - filetoggler-gui (alias ft-gui): BUI GUI application that also toggles
+      files directly in CLI mode when given file arguments (ft-gui FILES)
+  * Split Debian and RPM packaging into filetoggler and filetoggler-gui
+  * Extend bash completion and man page symlinks to cover filetoggler-gui and
+    ft-gui
+  * Update GUI elevation relaunch to invoke filetoggler-gui
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 22 Dec 2026 19:55:00 +0800
+
 filetoggler (1.1.0) testing; urgency=medium
 
   * Migrate GUI from wxWidgets to BUI and split GUI implementation into

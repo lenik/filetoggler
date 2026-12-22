@@ -1,17 +1,17 @@
 #include "cli.hpp"
 #include "config.h"
-#include "gui.hpp"
 
 #include <bas/locale/i18n.h>
 #include <bas/log/deflog.h>
-#include <bas/proc/dbgthread.h>
+#include <bas/proc/stackdump.h>
+
 extern "C" {
 #include <bas/proc/env.h>
 }
-#include <bas/proc/stackdump.h>
 
 #include <iostream>
 #include <string>
+#include <unistd.h>
 
 define_logger();
 
@@ -29,7 +29,7 @@ int main(int argc, char** argv) {
 
     ft::ParsedArgs args;
     std::string err;
-    if (!ft::parse_args(argc, argv, &args, &err)) {
+    if (!ft::parse_args(argc, argv, &args, &err, false)) {
         std::cerr << err << "\n";
         return 2;
     }
@@ -38,15 +38,5 @@ int main(int argc, char** argv) {
         return ft::run_completion(args);
     }
 
-    if (args.mode == ft::RunMode::Cli) {
-        return ft::run_cli(args);
-    }
-
-    void* ctx = start_dbg_thread();
-
-    int status = ft::run_gui(args.cfg, args.files, args.open_dir);
-
-    stop_dbg_thread(ctx);
-
-    return status;
+    return ft::run_cli(args);
 }

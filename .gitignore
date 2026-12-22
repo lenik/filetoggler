@@ -38,6 +38,8 @@ debian/.debhelper
 debian/*.debhelper.log
 debian/.debhelper/
 debian/filetoggler/
+debian/filetoggler-gui/
+debian/tmp/
 debian/build/
 
 # Meson files

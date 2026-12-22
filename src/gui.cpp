@@ -77,7 +77,7 @@ std::string get_extension(const std::string& name) {
 
 bool relaunch_elevated() {
     const std::string cwd = fs::current_path().string();
-    const char* exe = "filetoggler";
+    const char* exe = "filetoggler-gui";
 
     {
         const char* argv[] = {"pkexec", exe, "--chdir", cwd.c_str(), nullptr};

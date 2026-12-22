@@ -7,7 +7,7 @@
 Name:           filetoggler
 Version:        %{version}
 Release:        1%{?dist}
-Summary:        dual-mode file toggler for quickly enabling/disabling files
+Summary:        console file toggler for quickly enabling/disabling files
 
 License:        AGPL-3.0-or-later
 URL:            https://github.com/lenik/filetoggler
@@ -25,16 +25,17 @@ BuildRequires:  libxkbcommon-dev
 BuildRequires:  asciidoctor
 
 %description
-filetoggler is a dual-mode (GUI/CLI) application for quickly enabling
-and disabling files by moving them to a disabled directory.
-.
-Features:
-* Dual mode: GUI (BUI) when no file arguments, CLI otherwise
-* Auto-detect TTY: Forces GUI mode when not running in a terminal
-* Flexible disabled file storage with custom directory, prefix, suffix
-* Bash completion for options, filenames, and disabled file names
-* GUI with directory tree, sortable file list, multi-selection
-* Keyboard shortcuts and automatic sudo elevation on permission errors
+filetoggler (alias: ft) is a lightweight command-line utility for quickly
+enabling and disabling files by moving them to a disabled directory.
+
+%package gui
+Summary:        BUI graphical interface for filetoggler
+Requires:       %{name} = %{version}-%{release}
+
+%description gui
+filetoggler-gui (alias: ft-gui) provides the BUI graphical interface for
+quickly enabling and disabling files. When invoked with file arguments on
+the command line, it also toggles files directly without opening the GUI.
 
 %prep
 %setup -q -n %{name}-%{srcversion}
@@ -64,7 +65,16 @@ meson install -C build --destdir=%{buildroot}
 %{_mandir}/man1/ft.1*
 %{_datadir}/doc/filetoggler/
 
+%files gui
+%{_bindir}/filetoggler-gui
+%{_bindir}/ft-gui
+%{_datadir}/bash-completion/completions/filetoggler-gui
+%{_datadir}/bash-completion/completions/ft-gui
+%{_mandir}/man1/filetoggler-gui.1*
+%{_mandir}/man1/ft-gui.1*
+
 %changelog
-* Thu Aug 20 2026 Lenik <filetoggler@bodz.net>
+* Tue Dec 22 2026 Lenik <filetoggler@bodz.net>
+- Split filetoggler (console-only) and filetoggler-gui (BUI GUI + CLI).
 - Align spec with debian/control (Meson, AGPL-3.0-or-later).
 - Version comes from `zfr version`, the same method meson.build uses.

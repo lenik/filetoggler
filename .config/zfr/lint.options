@@ -1,0 +1,2 @@
+# filetoggler-gui is packaged in the %files gui subpackage (not the main %files block).
+-u ZL0047
