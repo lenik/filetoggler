@@ -1,5 +1,6 @@
 project('filetoggler', ['cpp', 'c'],
     version : '1.0.1',
+    license: 'AGPL-3.0-or-later',
     default_options : ['cpp_std=c++20', 'warning_level=2', 'optimization=0'])
 
 bas_c_dep = dependency('bas-c', required : true)
@@ -47,6 +48,16 @@ install_symlink(
     'ft',
     pointing_to: 'filetoggler',
     install_dir: bash_comp_dir,
+)
+
+pkgdocdir = datadir / 'doc' / meson.project_name()
+install_data(
+    [
+        'LICENSE',
+        'README.md',
+        'README-zh_CN.md',
+    ],
+    install_dir: pkgdocdir,
 )
 
 install_man('filetoggler.1')
