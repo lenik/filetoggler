@@ -85,6 +85,7 @@ ft_gui_exe = executable(
         'src/main_gui.cpp',
         'src/core.cpp',
         'src/cli.cpp',
+        'src/file_list_ctrl.cpp',
         'src/gui.cpp',
     ],
     dependencies: ft_gui_deps,
@@ -159,7 +160,24 @@ install_data(
 
 subdir('po')
 
-install_man('filetoggler.1')
+asciidoctor = find_program('asciidoctor')
+
+custom_target(
+    'filetoggler.1',
+    input: 'man/filetoggler.1.adoc',
+    output: 'filetoggler.1',
+    command: [
+        asciidoctor,
+        '-b', 'manpage',
+        '-a', 'revnumber=' + meson.project_version(),
+        '-a', 'mansource=' + meson.project_name(),
+        '-a', 'manmanual=User Commands',
+        '-o', '@OUTPUT@',
+        '@INPUT@',
+    ],
+    install: true,
+    install_dir: mandir / 'man1',
+)
 
 install_symlink(
     'ft.1',
@@ -219,7 +237,7 @@ run_target(
             sudo ln -sfn filetoggler "$bindir/ft"
             sudo ln -sfn "@BUILD_ROOT@/filetoggler-gui" "$bindir/filetoggler-gui"
             sudo ln -sfn filetoggler-gui "$bindir/ft-gui"
-            sudo ln -sfn "@SOURCE_ROOT@/filetoggler.1" "$mandir/man1/filetoggler.1"
+            sudo ln -sfn "@BUILD_ROOT@/filetoggler.1" "$mandir/man1/filetoggler.1"
             sudo ln -sfn filetoggler.1 "$mandir/man1/ft.1"
             sudo ln -sfn filetoggler.1 "$mandir/man1/filetoggler-gui.1"
             sudo ln -sfn filetoggler.1 "$mandir/man1/ft-gui.1"

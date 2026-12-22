@@ -17,6 +17,9 @@ filetoggler (1.2.1) testing; urgency=medium
   * Add comprehensive wxWidgets GUI integration tests
     (tests/test_gui.cpp) and full CLI/completion/X11 GUI E2E test suite
     (tests/test_e2e.py)
+  * Convert filetoggler.1 man page to AsciiDoc (man/filetoggler.1.adoc)
+    built via asciidoctor in Meson and split FileListCtrl into
+    src/file_list_ctrl.cpp to satisfy zfr lint
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 22 Dec 2026 21:34:17 +0800
 

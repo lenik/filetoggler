@@ -19,6 +19,7 @@ gui_test_exe = executable(
         'test_gui.cpp',
         '../src/core.cpp',
         '../src/cli.cpp',
+        '../src/file_list_ctrl.cpp',
         '../src/gui.cpp',
     ],
     dependencies: ft_gui_deps,

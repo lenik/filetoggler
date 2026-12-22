@@ -1,0 +1,187 @@
+= filetoggler(1)
+Lenik <filetoggler@bodz.net>
+:doctype: manpage
+:manmanual: User Commands
+:mansource: filetoggler
+
+== NAME
+
+filetoggler, ft, filetoggler-gui, ft-gui - file toggler for quickly enabling/disabling files
+
+== SYNOPSIS
+
+*filetoggler* [_OPTIONS_] _FILE_...
+
+*filetoggler-gui* [_OPTIONS_] [_FILE_...]
+
+== DESCRIPTION
+
+*filetoggler* (alias *ft*) is a console-only utility for quickly enabling and
+disabling files by moving them to a disabled directory.
+
+*filetoggler-gui* (alias *ft-gui*) is the wxWidgets graphical interface. When
+run without file arguments, it launches the GUI; when invoked with file
+arguments (*ft-gui FILES*), it toggles them directly from the command line
+without opening the GUI, identical to *ft FILES*.
+
+Disabled files are moved to a disabled directory (default: _.disable.d_) with
+optional prefix and suffix decoration. The GUI provides a directory tree,
+sortable file list, multi-selection, profile management, keyboard shortcuts,
+and automatic sudo elevation on permission errors.
+
+== OPTIONS
+
+*-C*, *--chdir* _DIR_::
+Change working directory before operation.
+
+*-o*, *--open* _DIR_::
+Open _DIR_ instead of current directory (GUI).
+
+*-D*, *--disabled-dir* _DIR_::
+Disabled directory (default: `.disable.d`).
+
+*-p*, *--disabled-prefix* _PREFIX_::
+Prefix for disabled filenames.
+
+*-s*, *--disabled-suffix* _SUFFIX_::
+Suffix for disabled filenames.
+
+*-e*, *--enable*::
+Enable specified files (move from disabled dir to working dir).
+
+*-d*, *--disable*::
+Disable specified files (move to disabled dir).
+
+*-t*, *--toggle*::
+Toggle files (default action if no `-e`/`-d` specified).
+
+*-n*, *--dry-run*::
+Show what would be done without making changes.
+
+*-v*, *--verbose*::
+Verbose output.
+
+*-q*, *--quiet*::
+Suppress output.
+
+*-h*, *--help*::
+Show help message.
+
+*--version*::
+Show version information.
+
+== GUI KEYBOARD SHORTCUTS
+
+=== File Operations
+
+*Enter*::
+Enable selected files, select next.
+
+*Shift+Enter*::
+Enable selected files, select previous.
+
+*Delete*::
+Disable selected files, select next.
+
+*Shift+Delete*::
+Disable selected files, select previous.
+
+*Space*::
+Toggle selected files, select next.
+
+*Shift+Space*::
+Toggle selected files, select previous.
+
+*F2*::
+Rename selected item.
+
+=== View
+
+*Ctrl+1* / *Ctrl+2* / *Ctrl+3*::
+Switch between Icons, List, and Compact views.
+
+*Ctrl++* / *Ctrl+-* / *Ctrl+0*::
+Zoom in, zoom out, or reset zoom.
+
+*Ctrl+H* / *Ctrl+K*::
+Toggle hidden files / backup files.
+
+*F5*::
+Reload file list.
+
+=== Navigation
+
+*Alt+Left*::
+Go back in directory history.
+
+*Alt+Right*::
+Go forward in directory history.
+
+*Alt+Up* / *Alt+Down*::
+Switch between saved profiles.
+
+=== Search and Selection
+
+*Alphanumeric keys*::
+Type-to-find (prefix search).
+
+*Ctrl+Click*::
+Multi-select.
+
+*Shift+Click*::
+Range select.
+
+== EXAMPLES
+
+*filetoggler-gui*::
+Launch GUI mode (or *ft-gui*).
+
+*ft-gui file1.txt file2.txt*::
+Toggle files from command line without opening GUI.
+
+*filetoggler file1.txt file2.txt*::
+Toggle files (default action, or *ft file1.txt file2.txt*).
+
+*filetoggler -d demo.txt*::
+Disable `demo.txt` (moves to `.disable.d/demo.txt`).
+
+*filetoggler -e demo.txt*::
+Enable `demo.txt` (restores from `.disable.d/`).
+
+*filetoggler -C /path/to/dir -d file.txt*::
+Change to directory and disable file.
+
+*filetoggler -D .backup -p "~" -s ".bak" -d file.txt*::
+Disable `file.txt` to `.backup/~file.txt.bak`.
+
+*filetoggler -n -d *.txt*::
+Dry run: show what would be disabled.
+
+== FILES
+
+_.disable.d/_::
+Default disabled directory (configurable with `-D`).
+
+== BASH COMPLETION
+
+Bash completion is automatically installed to
+`/usr/share/bash-completion/completions/filetoggler`.
+
+Completion supports options, filenames, and original names of disabled files.
+It also provides directory completion for `-C`, `-D`, and `-o` options.
+
+== AUTHOR
+
+Written by Lenik <filetoggler@bodz.net>.
+
+== COPYRIGHT
+
+Copyright (C) 2026 Lenik.
+
+License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+== SEE ALSO
+
+Full documentation and source code: <https://github.com/lenik/filetoggler>
