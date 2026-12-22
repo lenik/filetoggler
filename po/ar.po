@@ -1,0 +1,147 @@
+# Arabic translations for filetoggler package.
+# Copyright (C) 2026 Lenik <filetoggler@bodz.net>
+# This file is distributed under the same license as the filetoggler package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: filetoggler 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 20:21+0800\n"
+"PO-Revision-Date: 2026-12-22 20:20+0800\n"
+"Last-Translator: Lenik <filetoggler@bodz.net>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: src/cli.cpp:28
+msgid ""
+"Usage: filetoggler-gui [OPTION]... [FILE]...\n"
+"Launch the BUI graphical interface when no FILE is given, or toggle\n"
+"each FILE directly in CLI mode.\n"
+msgstr ""
+"الاستخدام: filetoggler-gui [خيار]... [ملف]...\n"
+"يُشغِّل الواجهة الرسومية BUI عند عدم تحديد أي ملف، أو يُبدِّل حالة\n"
+"كل ملف مباشرة في وضع سطر الأوامر.\n"
+
+#: src/cli.cpp:34
+msgid ""
+"Usage: filetoggler [OPTION]... FILE...\n"
+"Enable, disable, or toggle each FILE by moving it to/from a disabled directory.\n"
+"Use filetoggler-gui (ft-gui) for the graphical interface.\n"
+msgstr ""
+"الاستخدام: filetoggler [خيار]... ملف...\n"
+"يُمكِّن أو يُعطِّل أو يُبدِّل حالة كل ملف بنقله إلى دليل التعطيل أو منه.\n"
+"استخدم filetoggler-gui (ft-gui) للواجهة الرسومية.\n"
+
+#: src/cli.cpp:40
+msgid "Options:\n"
+msgstr "الخيارات:\n"
+
+#: src/cli.cpp:42
+msgid "change working directory to DIR\n"
+msgstr "تغيير دليل العمل إلى DIR\n"
+
+#: src/cli.cpp:44
+msgid "open DIR instead of current directory (GUI)\n"
+msgstr "فتح الدليل DIR بدلاً من الدليل الحالي (الواجهة الرسومية)\n"
+
+#: src/cli.cpp:46
+msgid "store disabled files in DIR (default: .disable.d)\n"
+msgstr "تخزين الملفات المعطّلة في الدليل DIR (الافتراضي: .disable.d)\n"
+
+#: src/cli.cpp:48
+msgid "add PREFIX before disabled filenames\n"
+msgstr "إضافة البادئة PREFIX قبل أسماء الملفات المعطّلة\n"
+
+#: src/cli.cpp:50
+msgid "add SUFFIX after disabled filenames\n"
+msgstr "إضافة اللاحقة SUFFIX بعد أسماء الملفات المعطّلة\n"
+
+#: src/cli.cpp:52
+msgid "enable the specified files\n"
+msgstr "تمكين الملفات المحددة\n"
+
+#: src/cli.cpp:54
+msgid "disable the specified files\n"
+msgstr "تعطيل الملفات المحددة\n"
+
+#: src/cli.cpp:56
+msgid "toggle between enabled and disabled (default)\n"
+msgstr "التبديل بين التمكين والتعطيل (الافتراضي)\n"
+
+#: src/cli.cpp:58
+msgid "show what would be done without making changes\n"
+msgstr "عرض ما سيتم تنفيذه دون إجراء أي تغييرات\n"
+
+#: src/cli.cpp:60
+msgid "repeat for more verbose logging\n"
+msgstr "كرِّره لمزيد من رسائل السجل التفصيلية\n"
+
+#: src/cli.cpp:62
+msgid "suppress non-error messages\n"
+msgstr "إخفاء الرسائل غير المتعلقة بالأخطاء\n"
+
+#: src/cli.cpp:64
+msgid "display this help and exit\n"
+msgstr "عرض هذه المساعدة والخروج\n"
+
+#: src/cli.cpp:66
+msgid "output version information and exit\n"
+msgstr "طباعة معلومات الإصدار والخروج\n"
+
+#: src/cli.cpp:68
+#, python-format
+msgid "Report bugs to: <%s>\n"
+msgstr "أبلغ عن الأخطاء إلى: <%s>\n"
+
+#: src/cli.cpp:73
+#, python-format
+msgid "Copyright (C) %d %s\n"
+msgstr "حقوق النشر (C) %d %s\n"
+
+#: src/cli.cpp:74
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "رخصة AGPL-3.0 أو أحدث: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/cli.cpp:75
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "هذا برنامج حر: لك حرية تعديله وإعادة توزيعه.\n"
+
+#: src/cli.cpp:76
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "يعارض هذا المشروع استغلال الذكاء الاصطناعي وهيمنته.\n"
+
+#: src/cli.cpp:77
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "يرفض هذا المشروع التراخيص العمياء على نمط MIT والتراخيص الساذجة سياسياً على نمط BSD.\n"
+
+#: src/cli.cpp:80
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "لا يوجد أي ضمان، إلى الحد الذي يسمح به القانون.\n"
+
+#: src/cli.cpp:103
+msgid "missing value for --chdir"
+msgstr "قيمة مفقودة للخيار --chdir"
+
+#: src/cli.cpp:116
+msgid "chdir failed"
+msgstr "فشل تغيير الدليل"
+
+#: src/cli.cpp:213
+msgid "unknown option"
+msgstr "خيار غير معروف"
+
+#: src/cli.cpp:219
+msgid "option requires an argument"
+msgstr "يتطلب الخيار وسيطاً"
+
+#: src/cli.cpp:225
+msgid "unexpected option"
+msgstr "خيار غير متوقع"
+
+#: src/cli.cpp:300
+msgid "no files specified"
+msgstr "لم يتم تحديد أي ملفات"

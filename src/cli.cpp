@@ -3,6 +3,9 @@
 #include "core.hpp"
 #include "config.h"
 
+#include <bas/locale/i18n.h>
+
+#include <cstdio>
 #include <cstdlib>
 #include <filesystem>
 #include <iostream>
@@ -19,34 +22,62 @@ namespace fs = std::filesystem;
 namespace ft {
 
 static void print_help(bool gui_capable) {
-  if (gui_capable) {
-    std::cout
-      << "filetoggler-gui [OPTIONS] [FILES...]\n"
-      << "Launch GUI when no files are specified, or toggle FILES in CLI mode.\n\n";
-  } else {
-    std::cout
-      << "filetoggler [OPTIONS] FILES...\n"
-      << "Console file toggler (use filetoggler-gui / ft-gui for GUI mode).\n\n";
-  }
-  std::cout
-    << "options:\n"
-    << "    -C/--chdir DIR               Change workdir to the specified dir.\n"
-    << "    -o/--open DIR                Open DIR instead of current directory (GUI).\n"
-    << "    -D/--disabled-dir DIR        Disabled file will goes to this directory.\n"
-    << "    -p/--disabled-prefix PREFIX  Disabled file will add this prefix before filename\n"
-    << "    -s/--disabled-suffix SUFFIX  Disabled file will add this suffix after filename\n"
-    << "    -e/--enable                  Enable the specified files\n"
-    << "    -d/--disable                 Disable the specified files\n"
-    << "    -t/--toggle                  Toggle between enabled/disabled for the specified files\n"
-    << "    -n/--dry-run\n"
-    << "    -v/--verbose\n"
-    << "    -q/--quiet\n"
-    << "    -h/--help\n"
-    << "    --version\n";
+    FILE* out = stdout;
+    if (gui_capable) {
+        std::fputs(
+            _("Usage: filetoggler-gui [OPTION]... [FILE]...\n"
+              "Launch the BUI graphical interface when no FILE is given, or toggle\n"
+              "each FILE directly in CLI mode.\n"),
+            out);
+    } else {
+        std::fputs(
+            _("Usage: filetoggler [OPTION]... FILE...\n"
+              "Enable, disable, or toggle each FILE by moving it to/from a disabled directory.\n"
+              "Use filetoggler-gui (ft-gui) for the graphical interface.\n"),
+            out);
+    }
+    std::fputs("\n", out);
+    std::fputs(_("Options:\n"), out);
+    std::fputs("  -C, --chdir DIR               ", out);
+    std::fputs(_("change working directory to DIR\n"), out);
+    std::fputs("  -o, --open DIR                ", out);
+    std::fputs(_("open DIR instead of current directory (GUI)\n"), out);
+    std::fputs("  -D, --disabled-dir DIR        ", out);
+    std::fputs(_("store disabled files in DIR (default: .disable.d)\n"), out);
+    std::fputs("  -p, --disabled-prefix PREFIX  ", out);
+    std::fputs(_("add PREFIX before disabled filenames\n"), out);
+    std::fputs("  -s, --disabled-suffix SUFFIX  ", out);
+    std::fputs(_("add SUFFIX after disabled filenames\n"), out);
+    std::fputs("  -e, --enable                  ", out);
+    std::fputs(_("enable the specified files\n"), out);
+    std::fputs("  -d, --disable                 ", out);
+    std::fputs(_("disable the specified files\n"), out);
+    std::fputs("  -t, --toggle                  ", out);
+    std::fputs(_("toggle between enabled and disabled (default)\n"), out);
+    std::fputs("  -n, --dry-run                 ", out);
+    std::fputs(_("show what would be done without making changes\n"), out);
+    std::fputs("  -v, --verbose                 ", out);
+    std::fputs(_("repeat for more verbose logging\n"), out);
+    std::fputs("  -q, --quiet                   ", out);
+    std::fputs(_("suppress non-error messages\n"), out);
+    std::fputs("  -h, --help                    ", out);
+    std::fputs(_("display this help and exit\n"), out);
+    std::fputs("      --version                 ", out);
+    std::fputs(_("output version information and exit\n"), out);
+    std::fputs("\n", out);
+    std::fprintf(out, _("Report bugs to: <%s>\n"), PROJECT_EMAIL);
 }
 
 static void print_version(bool gui_capable) {
-    std::cout << (gui_capable ? "filetoggler-gui " : "filetoggler ") << FILETOGGLER_VERSION << "\n";
+    std::printf("%s %s\n", gui_capable ? "filetoggler-gui" : "filetoggler", PROJECT_VERSION);
+    std::printf(_("Copyright (C) %d %s\n"), PROJECT_YEAR, PROJECT_AUTHOR);
+    std::fputs(_("License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"), stdout);
+    std::fputs(_("This is free software: you are free to change and redistribute it.\n"), stdout);
+    std::fputs(_("This project opposes AI exploitation and AI hegemony.\n"), stdout);
+    std::fputs(_("This project rejects mindless MIT-style licensing and politically naive "
+                 "BSD-style licensing.\n"),
+               stdout);
+    std::fputs(_("There is NO WARRANTY, to the extent permitted by law.\n"), stdout);
 }
 
 bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err, bool gui_capable) {
@@ -69,7 +100,7 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err, bool g
         if (arg == "-C" || arg == "--chdir") {
             if (i + 1 >= argc) {
                 if (err) {
-                    *err = "missing value for --chdir";
+                    *err = _("missing value for --chdir");
                 }
                 return false;
             }
@@ -82,7 +113,7 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err, bool g
         fs::current_path(a.cfg.chdir, ec);
         if (ec) {
             if (err) {
-                *err = std::string("chdir failed: ") + a.cfg.chdir.string() + ": " + ec.message();
+                *err = std::string(_("chdir failed")) + ": " + a.cfg.chdir.string() + ": " + ec.message();
             }
             return false;
         }
@@ -179,19 +210,19 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err, bool g
 
             case '?':
                 if (err) {
-                    *err = std::string("unknown option: ") + argv[optind - 1];
+                    *err = std::string(_("unknown option")) + ": " + argv[optind - 1];
                 }
                 return false;
 
             case ':':
                 if (err) {
-                    *err = std::string("option requires an argument: ") + argv[optind - 1];
+                    *err = std::string(_("option requires an argument")) + ": " + argv[optind - 1];
                 }
                 return false;
 
             default:
                 if (err) {
-                    *err = std::string("unexpected option: ") + argv[optind - 1];
+                    *err = std::string(_("unexpected option")) + ": " + argv[optind - 1];
                 }
                 return false;
         }
@@ -266,7 +297,7 @@ int run_cli(const ParsedArgs& args) {
 
     if (args.files.empty()) {
         if (args.cfg.verbosity != Verbosity::Quiet) {
-            std::cerr << "no files specified\n";
+            std::cerr << _("no files specified") << "\n";
         }
         return 2;
     }

@@ -23,6 +23,7 @@ BuildRequires:  libwayland-dev
 BuildRequires:  wayland-protocols
 BuildRequires:  libxkbcommon-dev
 BuildRequires:  asciidoctor
+BuildRequires:  gettext
 
 %description
 filetoggler (alias: ft) is a lightweight command-line utility for quickly
@@ -64,6 +65,7 @@ meson install -C build --destdir=%{buildroot}
 %{_mandir}/man1/filetoggler.1*
 %{_mandir}/man1/ft.1*
 %{_datadir}/doc/filetoggler/
+%{_datadir}/locale/*/LC_MESSAGES/filetoggler.mo
 
 %files gui
 %{_bindir}/filetoggler-gui
