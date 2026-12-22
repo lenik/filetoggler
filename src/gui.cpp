@@ -74,7 +74,7 @@ static std::string format_size(std::uintmax_t bytes) {
 }
 
 static bool relaunch_elevated(const Config&) {
-    std::string exe = "filetoggler";
+    std::string exe = "filetoggler-gui";
     std::string args = "--chdir \\\"" + fs::current_path().string() + "\\\"";
 
     const std::vector<std::vector<std::string>> candidates = {

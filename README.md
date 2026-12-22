@@ -1,13 +1,15 @@
 # filetoggler
 
-A dual-mode (GUI/CLI) file toggler for quickly enabling/disabling files by moving them to a disabled directory.
+A file toggler for quickly enabling/disabling files by moving them to a disabled directory.
 
-**Alias:** `ft` is available as a convenient shorthand for `filetoggler`
+- **`filetoggler`** (alias **`ft`**): lightweight console-only CLI binary with no GUI dependencies (package `filetoggler`)
+- **`filetoggler-gui`** (alias **`ft-gui`**): wxWidgets GUI app that also supports toggling `FILES` directly on the command line without opening the GUI (package `filetoggler-gui`)
 
 ## Features
 
-- **Dual mode**: GUI (wxWidgets) when no file arguments, CLI otherwise
-- **Auto-detect TTY**: Forces GUI mode when not running in a terminal
+- **Separate CLI & GUI binaries**:
+  - `filetoggler` / `ft`: console-only binary for headless/server/terminal workflows
+  - `filetoggler-gui` / `ft-gui`: opens wxWidgets GUI when run without file arguments; toggles files in CLI mode when given `FILES` (just like `ft FILES`)
 - **Flexible disabled file storage**:
   - Custom disabled directory (default: `.disable.d`)
   - Optional prefix/suffix for disabled filenames
@@ -67,12 +69,15 @@ ft -n -d file.txt
 
 ```bash
 # Launch GUI (no file arguments)
-filetoggler
+filetoggler-gui
 # or:
-ft
+ft-gui
 
 # Or explicitly with directory
-ft -C /path/to/dir
+ft-gui -o /path/to/dir
+
+# ft-gui also accepts FILES to toggle directly without launching the GUI
+ft-gui file1.txt file2.txt
 ```
 
 #### GUI keyboard shortcuts

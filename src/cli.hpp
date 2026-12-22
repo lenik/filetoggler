@@ -25,11 +25,12 @@ enum class Action {
 };
 
 struct ParsedArgs {
-    RunMode mode{RunMode::Gui};
+    RunMode mode{RunMode::Cli};
     Action action{Action::None};
     Config cfg;
     std::vector<std::string> files;
 
+    bool gui_capable{false};
     bool show_help{false};
     bool show_version{false};
 
@@ -40,7 +41,7 @@ struct ParsedArgs {
     std::optional<fs::path> open_dir;
 };
 
-bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err);
+bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err, bool gui_capable = false);
 
 int run_cli(const ParsedArgs& args);
 

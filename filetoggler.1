@@ -1,12 +1,18 @@
-.TH FILETOGGLER 1 "2026" "filetoggler 1.0" "User Commands"
+.TH FILETOGGLER 1 "2026" "filetoggler" "User Commands"
 .SH NAME
-filetoggler \- dual-mode file toggler for quickly enabling/disabling files
+filetoggler, ft, filetoggler-gui, ft-gui \- file toggler for quickly enabling/disabling files
 .SH SYNOPSIS
 .B filetoggler
+[\fIOPTIONS\fR] \fIFILE\fR...
+.br
+.B filetoggler-gui
 [\fIOPTIONS\fR] [\fIFILE\fR...]
 .SH DESCRIPTION
 .B filetoggler
-is a dual-mode (GUI/CLI) application for quickly enabling and disabling files by moving them to a disabled directory. When run without file arguments or without a TTY, it launches a GUI. Otherwise, it operates in CLI mode.
+(alias \fBft\fR) is a console-only utility for quickly enabling and disabling files by moving them to a disabled directory.
+.PP
+.B filetoggler-gui
+(alias \fBft-gui\fR) is the wxWidgets graphical interface. When run without file arguments, it launches the GUI; when invoked with file arguments (\fBft-gui FILES\fR), it toggles them directly from the command line without opening the GUI, identical to \fBft FILES\fR.
 .PP
 Disabled files are moved to a disabled directory (default: \fI.disable.d\fR) with optional prefix and suffix decoration. The GUI provides a directory tree, sortable file list, multi-selection, keyboard shortcuts, and automatic sudo elevation on permission errors.
 .SH OPTIONS
@@ -91,11 +97,14 @@ Multi-select
 Range select
 .SH EXAMPLES
 .TP
-.B filetoggler
-Launch GUI mode
+.B filetoggler-gui
+Launch GUI mode (or \fBft-gui\fR)
+.TP
+.B ft-gui file1.txt file2.txt
+Toggle files from command line without opening GUI
 .TP
 .B filetoggler file1.txt file2.txt
-Toggle files (default action)
+Toggle files (default action, or \fBft file1.txt file2.txt\fR)
 .TP
 .B filetoggler \-d demo.txt
 Disable demo.txt (moves to .disable.d/demo.txt)

@@ -48,15 +48,18 @@ configure_file(
     install: false,
 )
 
+ft_cli_deps = [bas_c_dep, bas_cpp_dep, threads_dep]
+ft_gui_deps = [bas_c_dep, bas_cpp_dep, wx_dep, glib_dep, threads_dep]
+
+# Console-only binary: filetoggler (alias: ft)
 executable(
     'filetoggler',
     [
         'src/main.cpp',
         'src/core.cpp',
         'src/cli.cpp',
-        'src/gui.cpp',
     ],
-    dependencies: [bas_c_dep, bas_cpp_dep, wx_dep, glib_dep, threads_dep],
+    dependencies: ft_cli_deps,
     include_directories: include_directories('.'),
     cpp_args: bas_args,
     install: true,
@@ -65,6 +68,27 @@ executable(
 install_symlink(
     'ft',
     pointing_to: 'filetoggler',
+    install_dir: bindir,
+)
+
+# GUI (+ CLI) binary: filetoggler-gui (alias: ft-gui)
+executable(
+    'filetoggler-gui',
+    [
+        'src/main_gui.cpp',
+        'src/core.cpp',
+        'src/cli.cpp',
+        'src/gui.cpp',
+    ],
+    dependencies: ft_gui_deps,
+    include_directories: include_directories('.'),
+    cpp_args: bas_args,
+    install: true,
+)
+
+install_symlink(
+    'ft-gui',
+    pointing_to: 'filetoggler-gui',
     install_dir: bindir,
 )
 
@@ -77,6 +101,18 @@ install_data(
 
 install_symlink(
     'ft',
+    pointing_to: 'filetoggler',
+    install_dir: bash_comp_dir,
+)
+
+install_symlink(
+    'filetoggler-gui',
+    pointing_to: 'filetoggler',
+    install_dir: bash_comp_dir,
+)
+
+install_symlink(
+    'ft-gui',
     pointing_to: 'filetoggler',
     install_dir: bash_comp_dir,
 )
@@ -94,6 +130,18 @@ install_man('filetoggler.1')
 
 install_symlink(
     'ft.1',
+    pointing_to: 'filetoggler.1',
+    install_dir: mandir / 'man1',
+)
+
+install_symlink(
+    'filetoggler-gui.1',
+    pointing_to: 'filetoggler.1',
+    install_dir: mandir / 'man1',
+)
+
+install_symlink(
+    'ft-gui.1',
     pointing_to: 'filetoggler.1',
     install_dir: mandir / 'man1',
 )

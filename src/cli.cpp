@@ -18,12 +18,20 @@ namespace fs = std::filesystem;
 
 namespace ft {
 
-static void print_help() {
+static void print_help(bool gui_capable) {
+  if (gui_capable) {
+    std::cout
+      << "filetoggler-gui [OPTIONS] [FILES...]\n"
+      << "Launch GUI when no files are specified, or toggle FILES in CLI mode.\n\n";
+  } else {
+    std::cout
+      << "filetoggler [OPTIONS] FILES...\n"
+      << "Console file toggler (use filetoggler-gui / ft-gui for GUI mode).\n\n";
+  }
   std::cout
-    << "filetoggler [OPTIONS] [FILES...]\n\n"
     << "options:\n"
     << "    -C/--chdir DIR               Change workdir to the specified dir.\n"
-    << "    -o/--open DIR                Open DIR instead of current directory.\n"
+    << "    -o/--open DIR                Open DIR instead of current directory (GUI).\n"
     << "    -D/--disabled-dir DIR        Disabled file will goes to this directory.\n"
     << "    -p/--disabled-prefix PREFIX  Disabled file will add this prefix before filename\n"
     << "    -s/--disabled-suffix SUFFIX  Disabled file will add this suffix after filename\n"
@@ -37,11 +45,11 @@ static void print_help() {
     << "    --version\n";
 }
 
-static void print_version() {
-    std::cout << "filetoggler " << FILETOGGLER_VERSION << "\n";
+static void print_version(bool gui_capable) {
+    std::cout << (gui_capable ? "filetoggler-gui " : "filetoggler ") << FILETOGGLER_VERSION << "\n";
 }
 
-bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err) {
+bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err, bool gui_capable) {
     if (!out) {
         if (err) {
             *err = "internal: out is null";
@@ -50,6 +58,7 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err) {
     }
 
     ParsedArgs a;
+    a.gui_capable = gui_capable;
 
     // First pass: handle -C/--chdir to set working directory before parsing other paths
     for (int i = 1; i < argc; i++) {
@@ -107,10 +116,7 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err) {
     while (!stop_opts && (c = getopt_long(argc, argv, "C:o:D:p:s:edtnvqhVc:", long_options, nullptr)) != -1) {
         switch (c) {
             case 'C':
-                // Already handled in first pass, skip argument
-                if (optarg && optind < argc && argv[optind] && argv[optind][0] != '-') {
-                    optind++;
-                }
+                // Already handled in first pass; getopt_long already consumed optarg.
                 break;
 
             case 'o':
@@ -197,13 +203,11 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err) {
     }
 
     if (a.mode != RunMode::Completion) {
-        const bool has_tty = (::isatty(STDIN_FILENO) == 1) && (::isatty(STDOUT_FILENO) == 1);
-
         if (a.show_help || a.show_version) {
             a.mode = RunMode::Cli;
-        } else if (!has_tty) {
-            a.mode = RunMode::Gui;
-        } else if (a.files.empty()) {
+        } else if (!a.files.empty()) {
+            a.mode = RunMode::Cli;
+        } else if (gui_capable) {
             a.mode = RunMode::Gui;
         } else {
             a.mode = RunMode::Cli;
@@ -247,11 +251,11 @@ static int apply_action_to_files(Action act, const std::vector<std::string>& fil
 
 int run_cli(const ParsedArgs& args) {
     if (args.show_help) {
-        print_help();
+        print_help(args.gui_capable);
         return 0;
     }
     if (args.show_version) {
-        print_version();
+        print_version(args.gui_capable);
         return 0;
     }
 
