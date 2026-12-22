@@ -1,0 +1,147 @@
+# Korean translations for filetoggler package.
+# Copyright (C) 2026 Lenik <filetoggler@bodz.net>
+# This file is distributed under the same license as the filetoggler package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: filetoggler 1.2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 20:21+0800\n"
+"PO-Revision-Date: 2026-12-22 20:20+0800\n"
+"Last-Translator: Lenik <filetoggler@bodz.net>\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/cli.cpp:28
+msgid ""
+"Usage: filetoggler-gui [OPTION]... [FILE]...\n"
+"Launch the graphical interface when no FILE is given, or toggle\n"
+"each FILE directly in CLI mode.\n"
+msgstr ""
+"사용법: filetoggler-gui [옵션]... [파일]...\n"
+"파일을 지정하지 않으면 그래픽 인터페이스를 실행하고, 파일을 지정하면\n"
+"CLI 모드에서 각 파일을 직접 전환합니다.\n"
+
+#: src/cli.cpp:34
+msgid ""
+"Usage: filetoggler [OPTION]... FILE...\n"
+"Enable, disable, or toggle each FILE by moving it to/from a disabled directory.\n"
+"Use filetoggler-gui (ft-gui) for the graphical interface.\n"
+msgstr ""
+"사용법: filetoggler [옵션]... 파일...\n"
+"비활성화 디렉터리로 옮기거나 되돌려 각 파일을 활성화, 비활성화 또는 전환합니다.\n"
+"그래픽 인터페이스를 사용하려면 filetoggler-gui (ft-gui)를 사용하세요.\n"
+
+#: src/cli.cpp:40
+msgid "Options:\n"
+msgstr "옵션:\n"
+
+#: src/cli.cpp:42
+msgid "change working directory to DIR\n"
+msgstr "작업 디렉터리를 DIR로 변경\n"
+
+#: src/cli.cpp:44
+msgid "open DIR instead of current directory (GUI)\n"
+msgstr "현재 디렉터리 대신 DIR 열기 (GUI)\n"
+
+#: src/cli.cpp:46
+msgid "store disabled files in DIR (default: .disable.d)\n"
+msgstr "비활성화된 파일을 DIR에 저장 (기본값: .disable.d)\n"
+
+#: src/cli.cpp:48
+msgid "add PREFIX before disabled filenames\n"
+msgstr "비활성화된 파일 이름 앞에 PREFIX 추가\n"
+
+#: src/cli.cpp:50
+msgid "add SUFFIX after disabled filenames\n"
+msgstr "비활성화된 파일 이름 뒤에 SUFFIX 추가\n"
+
+#: src/cli.cpp:52
+msgid "enable the specified files\n"
+msgstr "지정한 파일 활성화\n"
+
+#: src/cli.cpp:54
+msgid "disable the specified files\n"
+msgstr "지정한 파일 비활성화\n"
+
+#: src/cli.cpp:56
+msgid "toggle between enabled and disabled (default)\n"
+msgstr "활성화/비활성화 상태 전환 (기본값)\n"
+
+#: src/cli.cpp:58
+msgid "show what would be done without making changes\n"
+msgstr "실제로 변경하지 않고 수행할 작업만 표시\n"
+
+#: src/cli.cpp:60
+msgid "repeat for more verbose logging\n"
+msgstr "반복 지정하면 더 자세한 로그를 출력\n"
+
+#: src/cli.cpp:62
+msgid "suppress non-error messages\n"
+msgstr "오류 외 메시지 출력 안 함\n"
+
+#: src/cli.cpp:64
+msgid "display this help and exit\n"
+msgstr "이 도움말을 표시하고 종료\n"
+
+#: src/cli.cpp:66
+msgid "output version information and exit\n"
+msgstr "버전 정보를 출력하고 종료\n"
+
+#: src/cli.cpp:68
+#, python-format
+msgid "Report bugs to: <%s>\n"
+msgstr "버그 신고: <%s>\n"
+
+#: src/cli.cpp:73
+#, python-format
+msgid "Copyright (C) %d %s\n"
+msgstr "저작권 (C) %d %s\n"
+
+#: src/cli.cpp:74
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "라이선스 AGPL-3.0 이상: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/cli.cpp:75
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "이 프로그램은 자유 소프트웨어입니다. 자유롭게 수정하고 재배포할 수 있습니다.\n"
+
+#: src/cli.cpp:76
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "이 프로젝트는 AI 착취와 AI 패권에 반대합니다.\n"
+
+#: src/cli.cpp:77
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "이 프로젝트는 무분별한 MIT 방식 라이선스와 정치적으로 순진한 BSD 방식 라이선스를 거부합니다.\n"
+
+#: src/cli.cpp:80
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "법률이 허용하는 범위 내에서 어떠한 보증도 제공하지 않습니다.\n"
+
+#: src/cli.cpp:103
+msgid "missing value for --chdir"
+msgstr "--chdir 옵션에 값이 누락되었습니다"
+
+#: src/cli.cpp:116
+msgid "chdir failed"
+msgstr "디렉터리 변경 실패"
+
+#: src/cli.cpp:213
+msgid "unknown option"
+msgstr "알 수 없는 옵션"
+
+#: src/cli.cpp:219
+msgid "option requires an argument"
+msgstr "옵션에 인자가 필요합니다"
+
+#: src/cli.cpp:225
+msgid "unexpected option"
+msgstr "예기치 않은 옵션"
+
+#: src/cli.cpp:300
+msgid "no files specified"
+msgstr "지정된 파일이 없습니다"

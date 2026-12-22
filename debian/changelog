@@ -7,8 +7,15 @@ filetoggler (1.2.0) testing; urgency=medium
   * Fix ft -C DIR FILE skipping the first file argument due to extra optind++
   * Extend bash completion and man page symlinks to filetoggler-gui and ft-gui
   * Update GUI elevation relaunch to invoke filetoggler-gui
+  * Align CLI --help and --version output to zfr syntax format and wrap user-
+    facing strings with gettext i18n (_())
+  * Add gettext translations (po/) for all 8 L1 primary locales (ar, de,
+    es_MX, fr, it, ja, ko, zh_CN) and install compiled .mo catalogs in both
+    Debian and RPM packages
+  * Add Meson look, posync, install-symlinks, and uninstall-symlinks targets
+    so `ninja look` works
 
- -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 22 Dec 2026 19:55:00 +0800
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 22 Dec 2026 20:22:00 +0800
 
 filetoggler (1.1.0) testing; urgency=medium
 

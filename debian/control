@@ -10,7 +10,8 @@ Build-Depends: debhelper-compat (= 13),
                asciidoctor,
                libbas-c-dev,
                libbas-cpp-dev,
-               libglib2.0-dev
+               libglib2.0-dev,
+               gettext
 Standards-Version: 4.6.0
 Homepage: https://github.com/lenik/filetoggler
 Vcs-Git: https://github.com/lenik/filetoggler.git

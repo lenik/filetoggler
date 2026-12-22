@@ -22,6 +22,10 @@ project(
     default_options: ['cpp_std=c++20', 'warning_level=2', 'optimization=0'],
 )
 
+project_author = 'Lenik'
+project_email = 'filetoggler@bodz.net'
+project_year = 2026
+
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
 datadir = prefix / get_option('datadir')
@@ -41,6 +45,9 @@ bas_args = ['-DLOGGER_NAME=' + meson.project_name(), '-DTEXT_DOMAIN=' + meson.pr
 config_h = configuration_data()
 config_h.set_quoted('FILETOGGLER_VERSION', meson.project_version())
 config_h.set_quoted('PROJECT_VERSION', meson.project_version())
+config_h.set_quoted('PROJECT_AUTHOR', project_author)
+config_h.set_quoted('PROJECT_EMAIL', project_email)
+config_h.set('PROJECT_YEAR', project_year)
 config_h.set_quoted('LOCALEDIR', localedir)
 configure_file(
     output: 'config.h',
@@ -126,6 +133,8 @@ install_data(
     install_dir: pkgdocdir,
 )
 
+subdir('po')
+
 install_man('filetoggler.1')
 
 install_symlink(
@@ -147,3 +156,84 @@ install_symlink(
 )
 
 subdir('tests')
+
+zfr_prog = find_program('zfr', required: false)
+if zfr_prog.found()
+    run_target(
+        'posync',
+        command: [
+            zfr_prog,
+            'translate',
+            '--sync',
+            '-C', meson.project_source_root(),
+        ],
+    )
+
+    run_target(
+        'look',
+        command: [
+            zfr_prog,
+            'build',
+            '--look',
+            '-C', meson.project_source_root(),
+            '-b', meson.project_build_root(),
+        ],
+    )
+endif
+
+run_target(
+    'install-symlinks',
+    command: [
+        'bash',
+        '-euc', '''
+            prefix="@0@"
+            bindir="@1@"
+            datadir="@2@"
+            mandir="@3@"
+            mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1"
+            sudo ln -sfn "@BUILD_ROOT@/filetoggler" "$bindir/filetoggler"
+            sudo ln -sfn filetoggler "$bindir/ft"
+            sudo ln -sfn "@BUILD_ROOT@/filetoggler-gui" "$bindir/filetoggler-gui"
+            sudo ln -sfn filetoggler-gui "$bindir/ft-gui"
+            sudo ln -sfn "@SOURCE_ROOT@/filetoggler.1" "$mandir/man1/filetoggler.1"
+            sudo ln -sfn filetoggler.1 "$mandir/man1/ft.1"
+            sudo ln -sfn filetoggler.1 "$mandir/man1/filetoggler-gui.1"
+            sudo ln -sfn filetoggler.1 "$mandir/man1/ft-gui.1"
+            sudo ln -sfn "@SOURCE_ROOT@/completions/filetoggler.bash" "$datadir/bash-completion/completions/filetoggler"
+            sudo ln -sfn filetoggler "$datadir/bash-completion/completions/ft"
+            sudo ln -sfn filetoggler "$datadir/bash-completion/completions/filetoggler-gui"
+            sudo ln -sfn filetoggler "$datadir/bash-completion/completions/ft-gui"
+            printf "Symlinks installed under %s\n" "$prefix"
+        '''.format(get_option('prefix'), bindir, datadir, mandir),
+    ],
+)
+
+run_target(
+    'uninstall-symlinks',
+    command: [
+        'bash',
+        '-euc', '''
+            for p in \
+                "@1@/filetoggler" \
+                "@1@/ft" \
+                "@1@/filetoggler-gui" \
+                "@1@/ft-gui" \
+                "@3@/man1/filetoggler.1" \
+                "@3@/man1/ft.1" \
+                "@3@/man1/filetoggler-gui.1" \
+                "@3@/man1/ft-gui.1" \
+                "@2@/bash-completion/completions/filetoggler" \
+                "@2@/bash-completion/completions/ft" \
+                "@2@/bash-completion/completions/filetoggler-gui" \
+                "@2@/bash-completion/completions/ft-gui"
+            do
+                if [ -L "$p" ]; then
+                    sudo rm -f "$p"
+                    printf "Removed %s\n" "$p"
+                else
+                    printf "Skipped (not a symlink): %s\n" "$p"
+                fi
+            done
+        '''.format(get_option('prefix'), bindir, datadir, mandir),
+    ],
+)

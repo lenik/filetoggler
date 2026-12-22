@@ -3,5 +3,6 @@ usr/bin/ft
 usr/share/bash-completion/completions/filetoggler
 usr/share/bash-completion/completions/ft
 usr/share/doc/filetoggler/
+usr/share/locale/
 usr/share/man/man1/filetoggler.1
 usr/share/man/man1/ft.1
