@@ -25,20 +25,36 @@ executable('filetoggler',
     include_directories : include_directories('.'),
     install : true)
 
-# Create ft symlink to filetoggler
-meson.add_install_script('sh', '-c',
-    'ln -sf filetoggler "$MESON_INSTALL_DESTDIR_PREFIX/@0@/ft"'.format(get_option('bindir')))
+prefix = get_option('prefix')
+bindir = prefix / get_option('bindir')
+datadir = prefix / get_option('datadir')
+mandir = prefix / get_option('mandir')
 
-install_data('completions/filetoggler.bash',
-    install_dir : join_paths(get_option('datadir'), 'bash-completion', 'completions'))
+install_symlink(
+    'ft',
+    pointing_to: 'filetoggler',
+    install_dir: bindir,
+)
 
-install_data('completions/ft.bash',
-    install_dir : join_paths(get_option('datadir'), 'bash-completion', 'completions'))
+bash_comp_dir = datadir / 'bash-completion' / 'completions'
+install_data(
+    'completions/filetoggler.bash',
+    install_dir: bash_comp_dir,
+    rename: 'filetoggler',
+)
+
+install_symlink(
+    'ft',
+    pointing_to: 'filetoggler',
+    install_dir: bash_comp_dir,
+)
 
 install_man('filetoggler.1')
 
-# Create ft.1 symlink to filetoggler.1
-meson.add_install_script('sh', '-c',
-    'ln -sf filetoggler.1 "$MESON_INSTALL_DESTDIR_PREFIX/@0@/man1/ft.1"'.format(get_option('mandir')))
+install_symlink(
+    'ft.1',
+    pointing_to: 'filetoggler.1',
+    install_dir: mandir / 'man1',
+)
 
 subdir('tests')

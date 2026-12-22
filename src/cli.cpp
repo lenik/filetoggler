@@ -54,6 +54,9 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err) {
     // First pass: handle -C/--chdir to set working directory before parsing other paths
     for (int i = 1; i < argc; i++) {
         std::string arg = argv[i];
+        if (arg == "-c" || arg == "--complete-bash") {
+            break;
+        }
         if (arg == "-C" || arg == "--chdir") {
             if (i + 1 >= argc) {
                 if (err) {
@@ -100,7 +103,8 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err) {
     opterr = 0;  // Disable automatic error printing
 
     int c;
-    while ((c = getopt_long(argc, argv, "C:o:D:p:s:edtnvqhVc:", long_options, nullptr)) != -1) {
+    bool stop_opts = false;
+    while (!stop_opts && (c = getopt_long(argc, argv, "C:o:D:p:s:edtnvqhVc:", long_options, nullptr)) != -1) {
         switch (c) {
             case 'C':
                 // Already handled in first pass, skip argument
@@ -163,6 +167,8 @@ bool parse_args(int argc, char** argv, ParsedArgs* out, std::string* err) {
                 for (int i = optind; i < argc; i++) {
                     a.completion_words.push_back(argv[i]);
                 }
+                optind = argc;
+                stop_opts = true;
                 break;
 
             case '?':
